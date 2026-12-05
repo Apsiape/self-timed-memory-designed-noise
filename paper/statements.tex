@@ -1,0 +1,40 @@
+\section{Main conclusions}\label{sec:statements}
+All media below have fixed finite local hardware and finite-range, translation-invariant, time-independent native rules. The size is $L$, the chart depth is $H\le L/8$, and a legal read satisfies $0\le t\le H/32$. Noise strength is $\eta$. Precise register factors and the two noise classes are defined in Section~\ref{sec:model}. Error means the maximum of the two input-bit error probabilities.
+
+Designed omissions can defeat every choice of gates in the passive chart.
+\begin{mainthm}[Designed omissions erase passive charts]\label{thm:A}
+For every fixed $0<\eta\le1$ and every sufficiently large compatible planar chart with $H\asymp L$, one static rule-relative omission field and one band of independent slot resets make the two input laws at the reader differ in total variation by at most $\gamma_L\to0$. The field depends only on $(L,\eta)$ and works for every device in the passive two-parent chart architecture. This holds at every deterministic read in
+\[
+ [16\lceil M\rceil,H/(32(1+\eta))],\qquad
+ M=L/\lfloor\sqrt L\rfloor .
+\]
+Consequently every binary reader allowed by that architecture has error at least $(1-\gamma_L)/2$.
+\end{mainthm}
+
+Stationary local dependence of the omission rates permits a different conclusion.
+\begin{mainthm}[Random rates at every depth]\label{thm:B}
+Fix a coding radius $r<\infty$. There is $\eta_0(r)>0$, uniform over all common radius-$r$ measurable functions of iid innovations with values in $[0,\eta]$, for which the prepared two-parent chart supports reliable encoded classical memory at every depth. On compatible rank-$k$ endpoints, for every such rate law, both inputs, every chart, every permitted independent slot field, and each deterministic $t\le H/32$, the annealed error is at most
+\[
+ 2L(3/16)^H+C_r Q_{\rm top}\exp(-b_r\tau^k),
+ \qquad \tau>1 .
+\]
+For bounded $Q_{\rm top}$ it tends to zero as $k\to\infty$ and $H/\log L\to\infty$ at fixed $\eta\le\eta_0(r)$.
+\end{mainthm}
+For $r=0$ this includes every iid law, including point masses. The sufficient iid threshold is of order $\exp(-10^{38})$ or smaller. The assertion averages over the static environment and all clocks.
+
+A single actively repaired row rule goes beyond every fixed polynomial horizon.
+\begin{mainthm}[Long row retention and later erasure]\label{thm:C}
+There are one fixed planar rule, one fixed prepared-row encoding, and one time-blind polynomial reader with error at most $\epsilon(\eta)\to0$, uniformly over every full single-register field, every chart, both inputs, and each deterministic
+\[
+ t\le \min\{H/32,\exp((\log(1/\eta))^{5/4})\}.
+\]
+For each fixed $\eta>0$, a static field nevertheless couples the entire two-input states of this same rule by $t_L=O_\eta((\log L)^2)$ with probability tending to one on compatible charts with $H=L/8$. Thus every reader has late-read error at least $1/2-o(1)$, before $H/32$ for sufficiently large $L$.
+\end{mainthm}
+Its local nonclosure property concerns only bounded blocks against arbitrary exterior-supported repair. A global absorbing blank word still exists on each finite torus.
+
+A planar front is sufficient for the full read interval.
+\begin{mainthm}[A planar front survives]\label{thm:D}
+On the three-dimensional torus there are one fixed rule, prepared-plane encoding and time-blind polynomial reader, and constants $K<\infty$ and $\eta_0>0$, such that, for every $0<\eta\le\eta_0$, every full single-register field of strength at most $\eta$, both inputs, every integral $0\le H\le L/8$, and each deterministic $0\le t\le H/32$, the error is at most $\min(1,K\eta^{1/16})$. At zero noise decoding is exact. There is also a fixed $T<\infty$ such that, for sufficiently large $L$, the selected physical cut is at least $\lfloor t/T\rfloor$ with probability $1-O(L^{-1/2})$, uniformly in those parameters.
+\end{mainthm}
+The three-dimensional theorem assumes ideal rate-one proposal clocks, noiseless preparation, and noiseless completion and readout. These are also the standing positive-result conventions. Each probability bounds a specified deterministic time; it is not a claim about a single event of success at all times. Necessity of a planar live record, self-timed planar hierarchies under full noise, and quantum versions remain open.
+

@@ -1,0 +1,94 @@
+\section{A static omission field cuts every passive path}\label{sec:designed}
+This section proves Theorem~\ref{thm:A}. The front remains ordered throughout the attack. What fails is the time for which an ordered computation leaves its wires exposed.
+
+\subsection{From proposals to last passage}
+On a pinned one-rise chart let $T(v)$ be its flag's first rise. If the omission rate is $q_v$, the independent race after both parents are ready has service
+\[
+ W_v=X_v/(1+q_v),\qquad
+ T(v)=\max\{T(v-e_1),T(v-e_2)\}+W_v ,
+\]
+where the $X_v$ are independent unit exponentials. The winner is an omission with probability $q_v/(1+q_v)$, independently of its service conditional on $q_v$. The homogeneous shape for displacements $(a,b)$ is $(\sqrt a+\sqrt b)^2/r$ at rate $r$ \cite{Johansson}. In a smooth inhomogeneous medium an arrival height $F$ with positive derivatives satisfies
+\[
+ r=\frac1{F_i}+\frac1{F_j}.\label{eq:eikonal}
+\]
+Indeed $(\sqrt{di}+\sqrt{dj})^2/r\le F_i\,di+F_j\,dj$, with equality along direction $(F_j^2,F_i^2)$. This also directly supplies the variational upper bound and a characteristic attaining the lower bound. It is the known inhomogeneous-passage mechanism \cite{GKS,Calder,Ciech}.
+
+\subsection{Small rate changes and large tilt}
+Choose a dyadic $0<a\le\min(\eta,1)$, and put
+\[
+ r_0=1+a/2,\quad
+ Q(p)=r_0^{-1}+\sqrt{r_0^{-2}+p^2/4},\quad
+ h=a/8192,\quad d=1/32,\quad
+ J=\lceil8/(a^2h)\rceil .
+\]
+Use $u=i+j$ and $z=(i-j)/2$. An affine piece with derivatives $(F_u,F_z)=(Q(p),p)$ has
+\[
+ A=F_i=Q(p)+p/2,\qquad B=F_j=Q(p)-p/2,
+ \qquad A^{-1}+B^{-1}=r_0 .
+\]
+Both derivatives exceed $1/r_0$ and $|Q'|\le1/2$.
+
+In a box of width $W$, centered at $c$ and with time interval $[s,s+dW]$, add
+\[
+ E=\chi(z)\theta(u)\{h(z-c)+D(u-s-dW/2)\},
+ \qquad D=Q(p+h)-Q(p).
+\]
+The cutoffs equal one on $|z-c|\le3W/8$ and the middle half of the time interval, and zero outside the box. Build each ramp with $10t^3-15t^4+6t^5$. Its derivative is at most $15/8$, hence
+\[
+ |E_z|\le17h,\quad |E_u|\le257h,\quad
+ |E_i|,|E_j|\le266h .
+\]
+The perturbed derivatives exceed $1/2$, and the reciprocal derivative bound gives
+\[
+ |r-r_0|\le2128h<a/2.
+\]
+Inside the inner box the tilt is exactly $p+h$ and the rate is again $r_0$. A child is inserted only there. At each point at most one box is in a transition away from its affine baseline, so the rate budget does not accumulate with depth.
+
+Begin with width one, time $s=1$, and two rows of centers $j$ and $j+1/2$, the second beginning $d$ later. In each box put children of width $w=W/64$, beginning at $s+dW/4$ and $s+dW/4+dw$, with center grids shifted by $w/2$. Retain children whose entire support is in the parent's affine interior. Stop after $J$ generations.
+
+Every directed path has $|dz/du|\le1/2$. Among the two grids some center is initially within $W/4$; over both rows the path moves at most $dW$. Thus it is captured within $9W/32<5W/16$ throughout one box. At the child rows the selected support reaches at most
+\[
+ 5W/16+3w/4=83W/256<3W/8 .
+\]
+It therefore exists after trimming and captures the path again. Induction forces every path through a leaf's affine middle half with tilt $Jh\ge8/a^2$. The leaf width is $W_*=64^{1-J}$ and its middle duration is $dW_*/2$.
+
+This is compatible with zero mean tilt on each periodic layer. The steep encounter can occur at a different layer for each path. With $J=65536/a^3$ for dyadic $a$, even $a=1$ gives a nonphysical construction scale: the logarithm to base ten of the required width already exceeds $10^5$.
+
+\subsection{A uniform physical height comparison}
+Dilate the periodic design by $M=L/\lfloor\sqrt L\rfloor$ and take its integer-period rate field on the torus. Set $q_v=r_v-1$ through layer $\lceil2M\rceil$ and zero elsewhere. At fixed $a$, all design parameters are fixed before $L$ grows. With pinned layer zero,
+\[
+ \max_{n\le\lceil2M\rceil,v\text{ on }n}
+ |T(v)/M-F(n/M,z_v/M)|\ \xrightarrow{\Prob}\ 0 .\label{eq:designlimit}
+\]
+Here is the uniformity argument. In a compact window subdivide paths into pieces of length at most $\kappa M$. Minimum and maximum rates on each piece compare its score with homogeneous exponential rectangles. The upper bound follows by (\ref{eq:eikonal}) and telescoping. The characteristic direction gives the lower bound after rounding to ordered lattice points. First let $M\to\infty$, then $\kappa\downarrow0$. The $C^2$ moduli are uniform over the phase of the periodic design.
+
+To cover all periods clip each $X_v$ at $(\log M)^2$. Any clipping in the tested region costs $O(LM)e^{-(\log M)^2}$. Revealing entire independent layers, changing one layer changes a height by at most $(\log M)^2$. Bounded differences gives a tail $\exp[-cM/(\log M)^4]$ for any fixed scaled error. Compact convergence also gives uniform convergence of the means: path counting bounds the upper tail by $4^{\lceil2M\rceil}e^{-yM/2}$, ensuring uniform integrability. A union over $O(LM)$ vertices proves (\ref{eq:designlimit}).
+
+\subsection{The information cut}
+Reset both output slots to blank at rate $a$ in layers $\lfloor M\rfloor,\ldots,\lceil2M\rceil-1$. Conditional on the entire flag schedule, a directed path from $v$ to $w$ has no reset on its traversed slots with probability
+\[
+ \exp[-a(T(w)-T(v))].
+\]
+The residences telescope. Allowing both branches even at omitted gates overestimates data dependence.
+
+Put $\mu=dW_*/4$, $m=\lfloor\mu M\rfloor$, and $\epsilon=\mu/32$. Every crossing contains an $m$-step leaf segment. On (\ref{eq:designlimit}) at accuracy $\epsilon$, a segment with $j$ east steps has residence at least $Aj+B(m-j)-2\epsilon M$. Here
+\[
+ A\ge8/a^2,\quad B>1/2,\qquad
+ b_a=e^{-aA}+e^{-aB}\le1-5a/24.
+\]
+The last inequality uses $e^{-x}\le(1+x)^{-1}$, giving terms at most $a/8$ and $1-a/3$. Summing over the $\binom mj$ choices and all possible segment starts bounds an open crossing by
+\[
+ L(\lceil2M\rceil+1)e^{2a\epsilon M}b_a^m=o(1).
+\]
+The remaining exponent has margin $(5/24-1/16)a\mu M=7a\mu M/48$.
+
+By $16\lceil M\rceil$ all tested layers have risen except with probability at most $L4^{\lceil2M\rceil}e^{-8\lceil M\rceil}$. The torus agrees with the pinned chart up to $t_*=H/[32(1+\eta)]$ except with probability at most
+\[
+ 2L[2e(1+\eta)t_*/H]^H .
+\]
+A discrepancy needs $H$ ordered directed advances; omissions do not lower flags. The base is $e/16$.
+
+On the joint good event the completed computation is a topological execution of the virtual chart with inserted omissions and slot replacements. Pull an arbitrary terminal observable backward. A slot replacer leaves identity on that slot; a gate can spread support only onto its two inputs. There is no open path through the reset band, so the observable becomes scalar on every initialized input slot. Flags and the exogenous record are input-independent. Thus the whole input-to-reader channel is constant conditional on the good record. This proves Theorem~\ref{thm:A} for arbitrary gate channels, encodings, and endpoint readers in the architecture, with one field fixed before all of them.
+
+The same proof applies to a one-rise exponential front whose omission rates can be independently programmed over any aperture $[0,\delta(\eta)]$ with $\delta(\eta)>0$. Choose $a\le\min\{\eta,\delta(\eta),1\}$ before taking the large-chart limit. This includes $\delta(\eta)=\eta^k$ for every fixed $k>0$. The hypothesis concerns independent exponential races; marginal modulation alone does not give a passage-time theorem for history-dependent handshakes.
+

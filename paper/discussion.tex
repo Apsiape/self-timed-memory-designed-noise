@@ -1,0 +1,58 @@
+\section{Open questions}\label{sec:open}
+The remaining planar question concerns a fixed rule whose growing record is actively repaired at every scale under full single-register noise. The finite order-code converse and the two-line saturation field do not classify such rules. G\'acs's asynchronous self-organization theorem \cite{Gacs} establishes that hierarchies can be repaired; importing it here would require a finite-input implementation on the prescribed band and a transported output estimate uniform over the allowed spatial fields and replacement contents. Conditional lane amplification can strengthen an available uniform one-lane estimate, but does not supply that estimate.
+
+Whether a planar live record is necessary remains open. A universal converse would need a precise definition of a one-dimensional live record and an erasing field for every rule in that class. Erasure of the displayed two-line rule supplies neither. The narrow-disagreement blank-reset criterion assumes isolated lanes, including at intermittent handoffs; for interacting lanes the entire paired disagreement set must be controlled. Quantum versions also remain open: the positive transported records here use classical presence bits, measurements and copying.
+
+The constants invite improvement. The iid random-rate threshold and the explicit planar-front parameters are far from practical. The exponent $5/4$ in the row horizon and $1/16$ in the planar error are sufficient exponents. The interval between proved row retention and the static saturation deadline is unresolved. Reused physical hardware, growing correlation radius, noisy preparation, and noisy readout each require additional estimates.
+
+\section*{How this work was done}
+\addcontentsline{toc}{section}{How this work was done}
+The authors directed the development of the constructions, proofs and literature comparison. The paper presents the information cut, the finite curvature estimate and its dependent-rate application, the asynchronous row construction and its saturation, and the planar transport proof with their explicit hypotheses. Established passage-time, contour and encoded-recovery results are credited where used. The authors take responsibility for the mathematical statements and their presentation.
+
+\appendix
+\section{Reproducibility and computational scope}\label{sec:reproduce}
+The analytical arguments prove the size-uniform conclusions. Finite computations evaluate constants, Boolean implications and representative exact inequalities; they do not prove infinite-size stability or provide a practical threshold.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.69\textwidth}}
+\toprule
+Conclusion & Mathematical trust base\\
+\midrule
+Passive erasure & Homogeneous exponential shape; the explicit rate design, capture, uniform convergence and observable pull-back in Section~\ref{sec:designed}.\\
+Random-rate memory & Homogeneous exponential shape; high-density finite-range oriented percolation; Lemma~\ref{lem:curvature}; deterministic compatible encoded endpoints of \cite{Line}.\\
+Row retention & Strict-side ancestry, buffered finite-group clearance, and the uniform tile-band argument of Sections~\ref{sec:row}--\ref{sec:rowhorizon}.\\
+Row erasure & The local growth estimate and common-date covering in Section~\ref{sec:saturation}.\\
+Isolated-lane erasure & Disjoint registers and no native reads or writes across lanes; the whole paired disagreement set, including archives, is narrow at each prospective reset test (Section~\ref{sec:classes}).\\
+Planar-front memory & The three explicit block tests; deterministic typed-graph contour existence and distinct sinks of \cite{SST,Eroders}; local opportunity independence.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For clarity, the headline sufficient-survival statement is: there exist fixed $R,\Phi,K,\eta_0$ such that, for all $L$, all integral $0\le H\le L/8$, all permitted chart translations, both $b$, every $0<\eta\le\eta_0$, all full fields of strength at most $\eta$, and every deterministic $0\le t\le H/32$,
+\[
+ \Prob_{b,\text{field}}(\Phi(\text{state at }t)\ne b)
+       \le\min(1,K\eta^{1/16}).
+\]
+The ideal-native-clock, prepared-plane, exposure and ideal-reader conditions are exactly those of Section~\ref{sec:planar}.
+
+The source bundle contains exact-arithmetic calculations of the constants displayed below, the finite Boolean implications, and the integer inequalities used in the estimates. These calculations evaluate finite identities; the asymptotic conclusions are established by the analytical arguments above. The corresponding exact identities include
+\[
+\begin{array}{rcl}
+ C&=&1208131591,\\
+ Q&=&549957165057,\\
+ CQ&=&664420624802163015687,\\
+ h&=&10630729996834608250992,\\
+ T&=&680366719797414928063488.
+\end{array}
+\]
+The corresponding exact identities also include $\lfloor(6/5)^{64}\rfloor=116842$, localization exponent $5/48$, extinction margin $7/48$, and support-restricted coefficient $12$ at $\rho=1/8$. The large integers are sufficient constants, not measured parameters.
+
+The source bundle includes the calculations and their exact JSON outputs. The source-consistency utility is \texttt{release\_check.py}. Run the calculation scripts and utility from the source bundle, and the build script from the paper directory:
+\begin{verbatim}
+python -I -B engine_a.py
+python -I -B engine_b.py
+python -I -B release_check.py
+python -I -B build.py
+\end{verbatim}
+The build script performs three pdfLaTeX passes without shell escape, with its output directory inside the source bundle. No simulation or floating-point fit enters a theorem.
+

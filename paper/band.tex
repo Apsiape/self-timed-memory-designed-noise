@@ -1,0 +1,97 @@
+\section{Random rates give a localized fault cover}\label{sec:randomfront}
+We prove Theorem~\ref{thm:B} for classical inputs. First work on the plane with a stationary jointly $m$-dependent rate field. Then transfer to the finite torus.
+
+\subsection{The rate law and separated tilts}
+Condition on the static rates. At each site the first ready race is fresh, so $W_v=X_v/(1+Q_v)$ and its omission winner has probability $Q_v/(1+Q_v)$. The services, rates and winner uniforms form a jointly $m$-dependent field after averaging. Since a physical site fires once, frozen spatial disorder becomes a service field on the unrolled chart. We do not resample its rate at later physical times.
+
+For $Q\le\eta$, the shape satisfies
+\[
+ \phi/(1+\eta)\le g\le\phi .
+\]
+One-sided difference quotients at spacing $\sqrt\eta$ imply that slopes on compact interior intervals differ from those of $\phi$ by at most $C\sqrt\eta$. For sufficiently small absolute $\eta$, the interval $[1/4,1/3]$ has $\nu$-mass at least $1/4$, because
+$\phi'(1/4)-\phi'(1/3)=2/\sqrt3-1/\sqrt2>1/4$. Slopes on its triple guard $[1/6,5/12]$ are positive and bounded. Every near-maximizer at zero tilt lies to the right of $11/24$. The same conclusions hold for the coordinate-swapped law; reflection invariance of the environment is unnecessary.
+
+We spell out the tilt selection. At an interval $[a-b,a+b]$ of mass at least $u$, with guard $[a-3b,a+3b]$, set
+\[
+ w=(c_mbu/4)^{10000},\quad \rho=w/200,\quad
+ N=\lceil4b/\rho\rceil+3.
+\]
+Partition $[a-2b,a+2b]$ into half-open bins of length $\rho$, assigning its right endpoint to one bin. A bin is heavy if its assigned mass is at least
+$\min(u/16,w/4)/(N+1)$. Some heavy bin meets the inner interval. If all heavy centers were within $8\rho$ of that center $x$, the interval $[x-w,x+w]$ would have mass at least $15u/16$, while the remainder in radius $b/2$ would have mass at most $w/4$. Lemma~\ref{lem:curvature}, at radius $b/2$ and mass $u/2$, forbids this. Select two separated heavy bins as children, with closed inner intervals carrying their assigned masses. Their guards are nested and separated by at least $5\rho$.
+
+Child widths and masses are bounded below by $c'_m(bu)^{10000}$ and $c'_m(bu)^{20000}$. Thus logarithmic reciprocal size grows by at most a factor $50000$ per depth. At each node reserve the right child for the next batch and list the $64$ descendants six more generations into its left child in angular order. Batch $d$ has indices $64d,\ldots,64d+63$ and depth $d+7$. Each selected interval $I_j$ has mass, width and relevant separation at least $\exp[-C_m50000^{d+8}]$. Its tilt $p_j$ is the average of the exterior endpoint slopes. The tilts strictly decrease. Integration shows that every $E$-near maximizer of $g(q)-p_jq$ lies within $2E/u_j$ of $I_j$.
+
+Set $s_0=R$ and $s_{j+1}=\lceil s_j^{6/5}\rceil$. Since
+\[
+ (6/5)^{64}>50000,
+\]
+a single $R\ge R_0(m)$ makes $C_ms_j^{-1/10}$ smaller than every successive optimizer margin, including rounding. Select all tilts from the law before sampling. In the iid proof the initial margin requires $\log R_0$ of order $50000^8$; the resulting noise threshold is of order $\exp(-10^{38})$ or smaller. The proof does not supply a useful operating threshold.
+
+\subsection{Restart comparisons control an individual residence}
+For a head of age $n\ge R$, take the largest $J$ with $s_J\le n$. Introduce tilt $p_J$ at its cut $s_J$ layers back, then introduce $p_{J-1},\ldots,p_0$ at their cuts on the same service field.
+
+Before the comparison at $s=s_j$, the old plane has evolved at most $2s^{6/5}$ levels. Cap it at $s^{3/20}$. Stationarity makes its expected correction the same at every possible entry, even for anisotropic laws. Equation~(\ref{eq:layer}) gives error $C_ms^{9/10}$ except at cost $C_me^{-c_ms^{1/8}}$; the squared-deviation exponent before weakening is
+$9/5-6/5-3/10=3/10$. Polynomial unions cover all candidate entries and clipped sites. At age zero it is deterministic.
+
+In the common terminal cone test all rectangle scores of length $s$ or $s-1$ to error $C_ms^{3/4}$. Equation~(\ref{eq:rectangle}) implies that every old-head and fresh-parent optimal entry is $C_ms^{-1/10}$-near optimal for its pressure. The separated angular intervals put the old-head start weakly west of the fresh-west-parent start. At the parent's level the former path is at one of the two parents, so the paths meet. Exchange suffixes. Their starting heights cancel, including the random old profile, and give
+\[
+ T_{\rm old}(v)-T_{\rm old}(v-e_1)
+ \le T_{\rm fresh}(v)-T_{\rm fresh}(v-e_1).\label{eq:restart}
+\]
+Iterate. For the other incoming wire apply the construction to the coordinate-swapped law. Each comparison test reads a declared radius $Cs^{6/5}$ inside the physical backward cone and fails with probability at most $C_me^{-c_ms^{1/8}}$.
+
+At the final cut the bounded tilt and nonnegative weights give increment at most $C_*R$, except at cost $Ce^{-cR}$. Bound the largest of $2^R$ envelope path sums with the exponential moment at $1/2$; affine starting positions differ by at most $R+1$. When $n<R$, use the same estimate for the actual flat start. This short test reads radius $CR$.
+
+\subsection{From wire exposure to a small, local mark field}
+For one slot with rate $a_s\le\eta$, condition on the front and write its full virtual residence as $I$. Its ring probability is $1-e^{-a_sI}$. Using auxiliary uniforms conditional on hit or no hit gives independent full-slot uniforms, independent of the service field. Thus the hit is represented by
+\[
+ Z\le I,\qquad Z=-\log(1-U)/a_s,\qquad
+ \text{density of }Z\le a_s.
+\]
+Rate-zero slots need no mark. Include every omission winner. For a wire mark its head when $Z<2C_*(R_0+1)$. Otherwise put $R=\lfloor Z/(2C_*)\rfloor$ and mark if any restart or short test fails. If all pass, (\ref{eq:restart}) gives $I\le C_*R<Z$. These marks therefore contain every actual wire fault, simultaneously for all stipulated reads.
+
+Integrating the summable test tail against the density of $Z$ gives
+\[
+ \sup_v\Prob(v\text{ marked})\le C_m\eta .\label{eq:markmean}
+\]
+For restrictions to finite sets $A,B$ at separation $D$, discard tests with radius at least $D/3$. The restrictions then use independent sigma fields when $D$ exceeds a constant depending on $m$. A discarded test has
+$s\ge cD^{5/6}$ and its total failure cost per site is at most
+$C_me^{-c_mD^{5/48}}$. Short tests have a stronger bound. Coupling with the truncated restrictions gives, for arbitrary $[0,1]$-valued functions $f,g$,
+\[
+ |\operatorname{Cov}(f(U|_A),g(U|_B))|
+ \le C_m(|A|+|B|)e^{-c_mD^{5/48}}.\label{eq:cov}
+\]
+Enlarge the constant for bounded separations. This uses independence of distant tests, not independence of actual faulty contents.
+
+\subsection{Boundary, torus laws and physical attribution}
+The finite-torus class in Theorem~\ref{thm:B} applies one common measurable radius-$r$ function to iid innovations on the torus. It is stationary with dependence range $m=2r$. Each individual backward cone has its plane marginal once its innovation collar embeds. For $H\le L/8$ and large enough $L$ this holds since $H+2r<L$. Separate cones need no joint lift; their independence uses torus distance. More generally the proof applies to stationary jointly $m$-dependent torus laws with matching individual lifted-cone plane marginals. Arbitrary unrelated finite-torus marginals are outside this assertion. On tori of size bounded in terms of $m$, all relevant ages and separations are bounded; envelope path moments directly give (\ref{eq:markmean}) and an enlarged (\ref{eq:cov}).
+
+Let $E_t$ be a physical fall reaching layer zero from the rear of the band, or a pinned rise at layer $H$, by $t$. For $H\ge1$ ordered proposals for the former and a specified path of services at least $X/2$ for the latter give
+\[
+ \Prob(E_t)\le2L(2t)^H/H!\le2L(3/16)^H
+ \quad(t\le H/32).\label{eq:boundary}
+\]
+Off this event the physical and pinned fronts agree. Completed sites are predecessor-closed, and appending remaining gates designates each nonomitted operation exactly once. Charge the heads of hit full-virtual-interval edges and omitted gates. Every uncharged wire is in its own slot, written before read with no intervening access or ring. Top outputs are appended and directly decoded. This is the required physical attribution.
+
+\subsection{The deterministic encoded endpoint}
+Here is the exact decoder import from \cite{Line}. Its recursively prepared identity chart has fixed finite hardware, a spatial dilation $P_{\rm line}>1$, time dilation $T_{\rm line}>1$, and complete compatible endpoints. On certified deterministic replacement supports it recovers the encoded bit exactly. Certification has structural tests and named parent tests. A failed rank-$j$ structural test forces one of a bounded number of pairs of smaller failures on deterministic supports at gap comparable to $P_{\rm line}^{j-1}$. A bad named parent likewise forces two descendants with complete footprints separated by at least eight child widths. A bounded collar covers every output factor of each touched original gate. These are the replacement-span, structural-interface, separated-descendant, finite-chart, and encoded-endpoint statements of that paper. Only their deterministic implications are imported.
+
+Contract padding while retaining all exposed output factors at a touched gate. This is a bounded enlargement of $U$ and preserves (\ref{eq:markmean})--(\ref{eq:cov}). For structural failure probabilities $u_j$, the deterministic pair cover and (\ref{eq:cov}) give
+\[
+ u_j\le A_0u_{j-1}^2+
+ \exp[O(j)-c_mP_{\rm line}^{(j-1)\alpha}],
+ \qquad \alpha=5/48.
+\]
+Finite initial ranks are small by (\ref{eq:markmean}). Induction gives $u_j\le e^{-b\sigma^j}$ for
+$1<\sigma<\min(2,P_{\rm line}^{\alpha})$.
+
+A parent test can have a long structural lookback. Drop tests whose radii exceed a fixed small fraction of the child gap. Their total failure cost is at most an exponential-in-$j$ prefactor times
+$\sum_{a>j\log_{T_{\rm line}}P_{\rm line}-O(1)}u_{a-1}$. Retained tests have separated deterministic supports. The named-parent recursion is thus a quadratic recursion with this tail and the preceding covariance cost. Choose
+\[
+ 1<\tau<\min\{2,P_{\rm line}^{\alpha},
+                     \sigma^{\log_{T_{\rm line}}P_{\rm line}}\}.
+\]
+Its failure bound is $e^{-b_m\tau^j}$. At finitely many low ranks first make the summable structural tail small, then use the one-point bound on the remaining finite tests. This fixes $\eta_0(m)>0$. A union over $Q_{\rm top}$ queries, plus (\ref{eq:boundary}), proves Theorem~\ref{thm:B}. The classical conclusion follows by using the two basis encodings and measuring the recovered bit.
+
+The result is annealed. Markov also gives an environment-probability bound: if $\bar\epsilon$ is the displayed average error, the conditional error exceeds $\delta$ on environments of probability at most $\bar\epsilon/\delta$. A uniform conditional fault-cover bound over every site of every frozen sample is a different assertion.
+

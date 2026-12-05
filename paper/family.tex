@@ -1,0 +1,61 @@
+\section{Why the fixed row rule exceeds every inverse-noise power}\label{sec:rowhorizon}
+Put $z=\log(1/\eta)$,
+\[
+ \ell=\lceil z^2\rceil,\quad K_c=\lfloor\sqrt z\rfloor,\quad
+ M_c=\lceil e^{2z^{5/4}}\rceil,\quad
+ r_j=\ell F^j,\quad r=10r_{K_c}+10\ell .
+\]
+Here $F$ is a fixed sufficiently large footprint constant from Lemma~\ref{lem:island}. We prove the first part of Theorem~\ref{thm:C} for
+$T(\eta)=e^{z^{5/4}}$.
+
+\subsection{Finite groups and their complete footprints}
+Start each padded opportunity as a singleton cube of radius $r_1$ in physical space-time. Merge intersecting cubes, center the new cube at one original mark, and assign radius $r_j$ for the total number $j$ of marks. A merger overflows if $j>K_c$. For children of sizes $i,b$, their union is within three times the larger radius of the retained center. Since $i+b$ exceeds both child sizes, a fixed sufficiently large $F$ contains the entire buffered discrepancy footprint in $r_{i+b}$. This works for unequal as well as equal children.
+
+If no overflow occurs, final buffered cubes are disjoint. Run each group alone. At a first alleged interaction, the native update would read defects from both groups and would lie in both full buffers. That is impossible. The same argument holds at proof-only transfers because their dilation was buffered. Thus superposition is justified by separation of interactions; it is not an additivity property of majority voting.
+
+An overflowing merger puts at least $K_c+1$ distinct physical opportunities in a cube of diameter $O(r_{K_c})$. Only a bounded number of physical rows participate in the moving diagram over that span. The Poisson factorial-moment estimate gives
+\[
+ \mu_c\le C\eta r^3,\qquad
+ \Prob(\text{overflow in a candidate cube})\le\mu_c^{K_c+1}.
+\]
+Unit-grid centers cost only polynomially many tests in a region of side and duration $O(M_c)$. Now
+\begin{align*}
+ \log r&=O(\sqrt z+\log z),\\
+ \log\Prob(\text{some local overflow})
+ &\le-z^{3/2}(1-o(1))+O(z^{5/4}),\\
+ \log\Prob(\text{some native irregularity})
+ &\le-cz^2+O(z^{5/4}).
+\end{align*}
+Both probabilities beat every inverse power of $M_c$.
+
+On success a defect at a query has a physical mark within recent space-time radius $r$. If the merger center lies in the future of the query, use the group's earliest mark instead. Its diameter and buffered footprint give the same bound and put that mark in $[t-r,t]$. The conclusion includes positive-layer advertisement mismatches, since a native update writes word and advertisements consistently.
+
+\subsection{Uniformity over all chart sizes}
+For $L\le\eta^{-1/8}$ charge every opportunity through $H/32$. The cost is $O(\eta L^3)=O(\eta^{5/8})$. Clean decoding is exact even when a stencil wraps. For larger $L$ up to a fixed multiple of $M_c$, every successful isolated footprint lifts because $r/L\to0$.
+
+A recent-mark indicator has mean $p\le C\eta r^3=o(1)$ and transverse dependence range $O(r)$. Partition a row interval into $O(r)$ separated classes. In a class of $s'$ sites, the subset bound $2^{s'}p^{s'/32}$ makes a fraction $1/32$ exponentially unlikely. The number of local rows and tests is polynomial in $M_c$, while
+$L/r\ge\exp[z/8-O(\sqrt z+\log z)]$. The resulting union cost again beats every inverse power of $M_c$.
+
+For arbitrarily larger tori, partition into cores of side between $M_c$ and $2M_c$, with collars of width $M_c$. A clock-only ordered-chain test forbids influence crossing a collar before $T$. In the moving comparison its extra transverse range is $O(\ell(T/S+1))=o(M_c)$. Local trials for the extremal comparisons therefore certify the true cores. This localization concerns the predetermined upper and lower contents, and makes no finite-speed assertion for a physical noise kernel consulting distant controls.
+
+In one vertical band let $m_0$ be the number of transverse tiles. Their certificates have a bounded-degree dependency graph, of degree at most a fixed $D_c$, because disjoint collars use disjoint native and padded tapes. Write $q_c$ for a tile failure probability, smaller than every inverse power of $M_c$. If more than $1/32$ of transverse length lies in failed tiles, at least $m_0/64$ tiles fail. One independent subcollection has size at least $m_0/[64(D_c+1)]$. The probability is at most
+\[
+ 2^{m_0}q_c^{m_0/[64(D_c+1)]}.
+\]
+There are $O(m_0)$ vertical bands. This bound beats that count uniformly as $m_0$ grows. Use separate transverse bands for the source and moving true-sign comparisons. Consequently, with probability $1-o(1)$ uniformly in charts and fields, every row has at most $L/8$ absent-sign or advertisement exceptions, and the source and designated true row have at least $7L/8$ true words.
+
+\subsection{Selection and local nonclosure}
+A completed true receiving row at depth $d=\lfloor t/S\rfloor>0$ advertises the true sign at at least $3L/4$ sites and qualifies. At any positive qualifying row the advertised sign is true. At least
+\[
+ (3/4-1/8)L=5L/8
+\]
+true words are present, against at most $L/8$ false words. The endpoint suffix preserves both counts, leaving margin at least $L/2$. When $d=0$, the source default suffices. Integer threshold rounding only improves these inequalities. This proves a bound $\epsilon(\eta)\to0$ uniform over every stipulated deterministic read. Since
+\[
+ \log(T(\eta)/\eta^{-A})=z^{5/4}-Az\longrightarrow\infty
+\]
+for each fixed $A$, the one fixed rule exceeds every inverse-noise power.
+
+It also has the promised bounded-block nonclosure. At a single site, exterior transverse witnesses all in a pure sign force that pure sign at the next proposal regardless of its old word. For any fixed finite block, hold a finite exterior stencil at that pure sign. Missing true coordinates are bounded by autonomous row holes; excess opposite coordinates are an isolated island, including grants. Lemma~\ref{lem:island} clears both under a finite favorable native history. A final proposal at each site refreshes advertisements. Requiring this history and no noise in the finite region has positive probability. Either sign can thus be restored against a planted block. No bounded bit-independent local completion can remain closed against every exterior-supported repair.
+
+The qualification is essential. The globally blank state is absorbing. On a fixed finite torus, simultaneous native silence and separate blank resets on all exposed registers during one unit have positive probability. Independent successive units eventually install that global word almost surely. The assertion just proved concerns a fixed bounded block against arbitrary exterior evolution, not every eventual global overwrite.
+

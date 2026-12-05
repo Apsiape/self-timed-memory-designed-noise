@@ -1,0 +1,83 @@
+\section{Registers, faults and what a read may do}\label{sec:model}
+\subsection{The prepared chart}
+In the plane, sites are $v=(i,j)\in(\Z/L\Z)^2$. The layer is $n=i+j\pmod L$, and $x=i$ labels positions within a layer. A north edge keeps $x$ fixed and increases $n$ by one. The chart consists of layers $0,\ldots,H$. A supplied flag band is one on layers $-H,\ldots,0$ and zero elsewhere. Only layer-zero output slots contain the prepared message. Every other slot is blank. Periodic port types are hard-wired types, rather than mutable protected registers. Sizes respect their fixed period, or the relevant chart cone is injectively lifted.
+
+The original hardware has one Boolean flag and east and north output slots of fixed dimension at each site. A site's independent rate-one native proposal replaces its flag by the majority of itself and its west and south parents. On a $0\to1$ change it executes its prescribed two-input, two-output channel and clears the input slots. Noise changes of flags execute no channel. On a one-rise history a waiting slot has exactly one writer and one consumer and is passive between them. This is the \emph{passive chart architecture} of Theorem~\ref{thm:A}. Its decoder reads the top slots after appending the as-yet-unexecuted gates in layer order. It may also inspect the flags and exogenous reset record.
+
+Alternative rules may use added finite exposed controllers and a fixed finite stencil. Native channels can read classical basis data nondestructively and rewrite local payloads. A finite sum of these channel-minus-identity generators defines the continuous-time rule. All mutable registers, including added controllers, have fault opportunities. An ideal read may inspect classical chart registers, choose a cut or completion, append its fixed gates once in layer order, and decode the endpoint. It uses neither $t$ nor $\eta$.
+
+\subsection{Two fault readings}
+\begin{definition}[Rule-relative omissions]\label{def:omission}
+For a specified rule $R$, an omission in $\mathcal N_R(\eta)$ is one register write that $R$ itself would make next, with its gate omitted. Each exposed control register has an independent Poisson opportunity tape of a fixed spatially dependent rate at most $\eta$. The write is made only under $R$'s own enabling predicate. Slots have independent rate-at-most-$\eta$ tapes with fixed data-blind single-slot channels.
+\end{definition}
+For the majority front the next write raises one ready flag, so this is exactly the two-parent ready-only rise. For a rule with an acknowledgment or launch predicate it also requires that predicate. A literal two-data-parent rise that bypasses it is a different class.
+
+\begin{definition}[Full single-register fields]\label{def:full}
+Fix the physical register factors. Each has its own independent rate-at-most-$\eta$ Poisson opportunity tape, independent of native proposals. A mark replaces that one register using a fixed-in-time spatially dependent kernel or slot channel. A kernel may consult an allowed fixed finite-radius neighborhood of classical flags and controllers, with fresh ring randomness. It does not inspect payload data except through the declared classical controls. Unready rises and falls are allowed. If rule-relative omissions have a separate budget, give each applicable control a second independent rate-at-most-$\eta$ tape.
+\end{definition}
+A native jump may rewrite several registers. A fault mark may not jointly replace separate shares or a whole native transition. For any fixed hardware the combined opportunities at a site can be padded to independent rate-$a\eta$ tapes for a finite exposure constant $a$. Positive proofs pessimistically make each padded opportunity maximally harmful. That is a comparison process, not a legal multiregister fault. Correlated or message-dependent replacement contents are covered; independence is used for opportunity tapes.
+
+\subsection{Loading and residence}
+A field can erase during loading while leaving every later bulk service unchanged. Fix an integer $B\ge256$ and a launch controller that erodes $B$ flags from the rear of a solid band whenever at least thirteen would remain. A finite local test recognizes a residual band of length $13$ through $B+12$ and then launches at its face. It leaves a separating zero gap. No data slot is accessed before launch. A falling-acknowledgment head thereafter uses a fresh receiver proposal for every service. All these tests have fixed range depending on $B$.
+
+For $H>12$, launch requires $m=\lfloor(H-12)/B\rfloor$ ordered independent unit-exponential waits. Give only the $2L$ original input slots independent rate-$\eta$ blank resets. At $s=\lceil M\rceil$,
+\[
+ \Prob(\hbox{some launch by }s\hbox{ or some input unreset})
+ \le Le^s2^{-m}+2Le^{-\eta s}=o(1).
+\]
+The Chernoff bound uses $\E e^{-\operatorname{Exp}(1)}=1/2$. On the complementary event every prepared slot was erased before any data operation. The whole subsequent law is input-independent. Bulk service estimates therefore require a separate loading bound.
+
+There is also a classical escape within $\mathcal N_R(\eta)$. Split proposals into independent movement and repair tapes of rate $\beta=1/2$. At a tip, encode sign $b$ by a stride $s=2+b$: a run of four ones, then $s-1$ zeros, then the isolated tip, then four zeros. A launch tests a prepared symbol $S_b$ at the source and raises the site $s$ steps ahead. An advance raises the next tip $s$ steps ahead; fills then raise the old gap sites one at a time. In a two-gap state the distance between isolated tips identifies $s$. A repair writes $b$ into the tip's ordinary noisy slot from this shape. A nominal movement forwards and restores the intervening classical copies. An omission raises just the requested flag and skips all data actions. Finite-word matches are given a fixed priority on malformed configurations.
+
+Exactly one flag is requested at each stage of a legal column. Launch, one-gap, and two-gap words remain distinguishable; a full cycle advances $s$ sites in $s$ rises. Every selected tip remains repairable during fills. With a five-symbol north slot $\{\text{blank},S_0,S_1,D_0,D_1\}$, all operations fit within twelve north spacings. The reader completes each zero flag in increasing layer order and reads the endpoint in a specified column.
+
+Couple to the reference flag history of the intended bit. A source hit before launch costs at most $\eta/\beta$. An omitted final arrival costs at most $\eta/(\beta+\eta)$. A hit since the last repair costs at most $\int_0^\infty\eta e^{-\beta u}\,du$. Until overrun these total at most $6\eta$. The tip moves at most three sites per rise, at total rate at most one when $\eta\le1/2$. For $t\le H/32$,
+\[
+ \Prob(\hbox{overrun})\le e^{-H/4}.
+\]
+Only overrun exposes an old archive for the extra time $t$. Its independent tape contributes at most $\eta(H/32)e^{-H/4}\le\eta/8$. Tiny charts are read directly from their seed. The uniform error is therefore below $7\eta$.
+
+This statement holds under Definition~\ref{def:omission}. A full-field kernel raises the first gap flag of a stride-three one-gap state, turning it into the stride-two word with the same tip. Each such stage survives with probability $\beta/(\beta+\eta)$. Repetition converts input one with probability tending to one, while input zero is unaffected. The literal two-parent omission reading also permits this conversion and tip stalls, so the residence claim is false under that reading.
+
+\subsection{Bounded wave skew does not bound residence}
+For completeness consider a persistent acknowledgment front waiting on a finite stencil $D\supset\{-1,0,1\}$, with data steps $0,1$. Under rule-relative omissions its completion times obey
+\[
+ T(n,x)=\max_{d\in D}T(n-1,x-d)+\sigma_{n,x} E_{n,x}.
+\]
+Neighboring wave counts differ by at most one. For homogeneous service scale $\sigma$, its max-plus pressure
+\[
+ Q_\sigma(p)=\sup_k k^{-1}\E\max_{\pi}
+       \{p\,\operatorname{disp}(\pi)+\sigma\textstyle\sum_{\pi} E\}
+\]
+has $Q_\sigma(p)\ge p+\sigma$ for $p\ge0$. Here $\pi$ ranges over $k$ steps in $D$ and the sign of displacement is chosen to reward repeated $d=-1$. Writing $V(p)=\max_{d\in D}(-pd)$ and $s_D=|D|$, path counting gives
+\[
+ V(p)+\sigma\le Q_\sigma(p)
+ \le V(p)+2\sigma\log(2s_D),\qquad
+ Q_\sigma(p)=\sigma Q_1(p/\sigma).
+\]
+For $\sigma'>\sigma$, a maximizing path has mean service sum at least $k$, so $Q_{\sigma'}-Q_\sigma\ge\sigma'-\sigma$. The same path-sum estimate gives the upper increment bound $Q_{\sigma'}-Q_\sigma\le2\log(2s_D)(\sigma'-\sigma)$, ensuring continuity in scale. Thus bounded spatial slope of the inverse interface can coexist with speed $1/Q_\sigma(p)\to0$.
+
+Put $a=\min(\eta,1)$, $R_D=\max_{d\in D}|d|$, $\sigma_{\min}=1/(1+a)$, $\sigma_0=(1+\sigma_{\min})/2$, and $Q=Q_{\sigma_0}$. Each scale margin is $a/[2(1+a)]\ge a/4$. The scale increment bound brackets every $q$ with $|q-Q(p)|<a/4$ between $Q_{\sigma_{\min}}(p)$ and $Q_1(p)$. There is a unique continuous inverse scale $\sigma\in[\sigma_{\min},1]$ with $q=Q_\sigma(p)$; its omission rate $1/\sigma-1$ lies in $[0,a]$.
+
+Start from $F=Q(0)u$. Use the nested perturbation $E$ of Section~\ref{sec:designed} in coordinates $(u,z)=(n,x)$, with increment $h=a/[4096(1+R_D)^2]$, time-to-width ratio $d_0=1/64$, and depth $J=\lceil2/(ah)\rceil$. Here $|Q(p+h)-Q(p)|\le R_Dh$. The cutoff derivative bounds $16/W$ and $512/W$ give
+\[
+ |E_z|\le17(1+R_D)h,\quad |E_u|\le513(1+R_D)h,
+\]
+and hence
+\[
+ |F_u-Q(F_z)|\le(513+17R_D)(1+R_D)h
+ \le530(1+R_D)^2h<a/4.
+\]
+Each affine child returns to $\sigma_0$, so this budget does not accumulate. Data paths have speed at most one in these coordinates. Their capture radius is $(1/4+2d_0)W=9W/32<5W/16$; with child width $w=W/64$, the retained-child edge is $5W/16+3w/4=83W/256<3W/8$. Every crossing therefore spends the middle half of a leaf in an affine region with $p=Jh\ge2/a$.
+
+Set $M=L/\lfloor L^{2/3}\rfloor$, $N=\lceil2M\rceil$, $\mu=d_0 64^{1-J}/4$, $\epsilon=\mu/16$, and $m=\lfloor\mu M\rfloor$. Apply the scale on layers $1$ through $N$ and independent rate-$a$ blank resets on both output slots in layers $0$ through $N$. For a fixed design, uniform height tracking follows by clipping the independent exponential envelopes at $B=(\log M)^2$. Clipping costs $O(LM)e^{-B}$. In a fixed-mesh slab of $k$ layers, resampling one layer changes the clipped planar reward by at most $B$, so its deviation by $\xi k$ has probability at most $2e^{-2\xi^2k/B^2}$. The planar means converge uniformly on the compact parameter set, and the clipping bias is $O_D(k^2)e^{-B}$. The path-sum bound $(2s_D)^k e^{-2s_Dk}$ controls scale-comparison errors. Taylor expansion on each slab and $F_u=Q_\sigma(F_z)$ give consistency; the maximum recursion preserves the preceding sup error. A union over the polynomial number of endpoints covers the whole ring. Fix the design, then take $M\to\infty$, then the mesh to zero.
+
+On the height event at accuracy $\epsilon$, every crossing has a captured $m$-step segment with residence at least $mQ(p)+p\Delta x-2\epsilon M\ge mp-2\epsilon M$. Conditional on the front, its reset-free probability sums to at most
+\[
+ L(N+1)e^{2a\epsilon M}2^m e^{-2m}
+ \le L(N+1)e^{\mu M/8-m}=o(1).
+\]
+By $\tau=4s_DN$ all flags through $N$ have risen except with probability at most $L(2s_D)^N e^{-2s_DN}$. The same static clocks reset every remaining slot through $N$ during $[\tau,2\tau]$, except with probability at most $2L(N+1)e^{-a\tau}$. A backward observable then stops at a reset or the excluded crossing, including dangling inputs of omitted gates. Since $2\tau=O_D(L^{1/3})=o(L^{1/2})$ when $H\asymp L$, this covers the late-read interval of Theorem~\ref{thm:A} on sufficiently large compatible charts.
+
+This erasure result and the one-wave bound are under $\mathcal N_R(\eta)$. For literal two-parent rises the acknowledgment can be bypassed; the erasure conclusion under that reading remains open.
+

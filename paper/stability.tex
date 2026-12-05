@@ -1,0 +1,192 @@
+\section{A finite curvature estimate for stationary dependent rates}\label{sec:curvature}
+This is the quantitative shape input for the random-rate theorem. Its constants are uniform over the environment law.
+
+\begin{lemma}[Finite concentration of curvature]\label{lem:curvature}
+Fix an integer $m\ge0$. Let $(Q_v)$ be stationary on $\Z^2$, take values in $[0,1]$, and have independent sigma fields on any sets at graph distance greater than $m$. Independently sample iid unit exponentials $X_v$ and set $W_v=X_v/(1+Q_v)$. Paths collect their start and exclude their end. Let $g(q)$ be the limiting passage time per level in direction $(q,1-q)$, and let $\nu=-g''$ in the distributional sense. There is $c_m>0$, uniform over all such laws, such that
+\[
+\begin{gathered}
+ [x-b,x+b]\subset[1/8,7/8],\quad 0<u\le1,\quad
+ 0<h\le(c_mbu)^{10000},\\
+ \nu([x-h,x+h])\ge u
+ \quad\Longrightarrow\quad
+ \nu([x-b,x+b]\setminus[x-h,x+h])
+      \ge(c_mbu)^{10000}.
+\end{gathered}
+\]
+Endpoint atoms are included. No differentiability hypothesis is imposed.
+\end{lemma}
+We prove the lemma in six steps. Constants $C_m,c_m$ may depend on $m$ and the fixed sector, never on the law. Absolute constants are denoted $C$.
+
+\subsection{Finite rectangles and layer concentration}
+Let $F_n(k)$ be the expected rectangle maximum of length $n$ with $k$ east steps. Concatenation gives superadditivity in the displacement. Two paths from east positions zero and one at the lower level to $k+1$ and $k$ at the upper level meet. Exchange their tails and take expectations. Stationarity yields
+\[
+ 2F_n(k)\ge F_n(k-1)+F_n(k+1).
+\]
+Thus $F_n$ is discretely concave. The alternative endpoint convention changes mean score by zero.
+
+For weights capped at $B$, a path maximum is $B$-Lipschitz under a change of one whole layer. The same is true of a fixed skeleton's sum of maxima in successive level intervals and of a maximum from deterministic affine starts. Reveal layers in order. Given a prefix ending at level $d$, the joint future from $d+m+1$ onward has its unconditional law. For two possible layer-$d$ values with the earlier prefix fixed, couple that remote future identically and fill in the bridges with their respective conditional laws. Only $d,\ldots,d+m$ differ. Therefore each Doob step has conditional oscillation at most $(m+1)B$. Conditional Hoeffding gives
+\[
+ \log\E e^{t(Y-\E Y)}
+       \le t^2 n(m+1)^2B^2/8 .\label{eq:layer}
+\]
+This does not conditionally declare the bridge and future independent. Finite projections suffice to perform the coupling.
+
+The independent envelopes control removing the cap. For an up-right path of length $n$, count ordered $k$-tuples of distinct vertices with $X>y$. There are at most $\binom{n+k}{k}^2$ possibilities in its $n$-square and each costs $e^{-yk}$. For $k\le n$ the tail is bounded by $\min(1,(a_y/k)^{2k})$, where $a_y=2en e^{-y/2}$. Sum directly if $a_y<1/2$ and split at $2a_y$ otherwise. Integration gives
+\[
+ \E\max_\pi\sum_{v\in\pi}(W_v-B)_+
+       \le Cn e^{-B/2}.\label{eq:cap}
+\]
+The reversed count also covers a fixed endpoint and arbitrary start.
+
+Define
+\[
+ A_n(p)=\max_k\{F_n(k)-pk\},\qquad
+ P(p)=\sup_n A_n(p)/n.
+\]
+Superadditivity gives convergence to $P$. Divide a path of length $dn$ into $n$-level pieces. Its displacements have at most $(n+1)^d$ lists. For each list the expected penalized capped score is at most $dA_n(p)$. With $B=n^{1/8}$, (\ref{eq:layer}) and log-sum-exp bound the expected maximal centered excess by
+\[
+ (m+1)B\sqrt{dn\,d\log(n+1)/2}.
+\]
+Restore caps with (\ref{eq:cap}) over the whole path and divide by $dn$. Uniformly in $p$,
+\[
+ 0\le P(p)-A_n(p)/n\le C_m n^{-1/4}.
+\]
+Concave duality, including the polygonal interpolation of $F_n/n$, consequently gives
+\[
+ ng(k/n)-C_m n^{3/4}\le F_n(k)\le ng(k/n),
+ \quad g(q)=\inf_p\{P(p)+pq\}.\label{eq:rectangle}
+\]
+Capping, (\ref{eq:layer}), and the union over clipped envelope variables give deviation probability at most
+$C_m e^{-c_m n^{1/8}}$ for error $C_m n^{3/4}$. Polynomial endpoint unions are absorbed. Summation proves the almost-sure shape bound from any fixed finite set of starts and identifies the rounded-ray limit. The same statements apply to capped weights.
+
+The sandwich $X/2\le W\le X$ and the homogeneous shape
+$\phi(q)=1+2\sqrt{q(1-q)}$ give $1/2\le g\le2$. Concavity bounds one-sided slopes by $16$ on $[1/8,7/8]$, and by $32$ on $[1/16,15/16]$.
+
+\subsection{Two approximate support planes}
+Suppose the claimed outer mass $\delta$ is smaller than $t^{10000}$, where $t=c_mbu$, and $h\le t^{10000}$. Put
+\[
+ e=u/16,\quad g_0=g(x),\quad r=i-xl,\quad
+ a_L=g'_-(x-h),\quad a_R=g'_+(x+h),
+\]
+and $f_i(l,r)=g_0l+a_i r$, $f=(f_L+f_R)/2$. The exterior derivatives include any inner endpoint atoms and satisfy $a_L-a_R\ge u$. For $G(l,r)=lg(x+r/l)$, concavity and integration of the curvature measure give
+\[
+ G\le f_i+Chl,\qquad
+ \begin{cases}
+ G\ge f_R-\delta|r|,&0\le r\le bl,\\
+ G\ge f_L-\delta|r|,&-bl\le r\le0.
+ \end{cases}\label{eq:planes}
+\]
+The intercept error is at most $Chl$, since the actual contact lies within $h$ of $x$. Also
+$\min_i f_i=f-(a_L-a_R)|r|/2$.
+
+\subsection{A rare crossing between specified levels}
+Fix a sufficiently large absolute tube radius $R$. A heavy crossing of length $n$ is a path inside $|r|\le Rs$, between specified levels, whose score exceeds $f_i+vs$ for one fixed $i$. We show its probability is at most $\pi$ when the losses below are small.
+
+Use a coarse quadrant indexed by $(a,b')\in\N^2$. Its slab index is $a+b'$ and its center is
+\[
+ \epsilon_i\in\{-1,1\},\qquad Y=\epsilon_i(a+2b')S,\quad
+ S=32(R+2)(T+1)s,
+\]
+Here $\epsilon_i$ is fixed for the chosen support plane and points toward its contact side in (\ref{eq:planes}). In the first $n$ levels of a slab put $T$ parallel translates of the tube, with center spacing $6(R+2)s$. They fit inside $S/4$. For $s\ge m+2$ their supports are farther than $m$ apart, so if one crossing probability exceeded $\pi$, all trials would fail with probability at most $(1-\pi)^T$.
+
+In the next $d=\lceil D_0s\rceil$ levels, where $D_0=\lceil4S/(bs)\rceil$, connect every exit to every entry of either successor interval. Center shifts are $S$ and $2S$, and connector slopes have the contact sign and magnitude at most $b$. Their shape loss is at most $(5/2)\delta S$. Divide connectors into $\lceil8D_0\rceil$ rounded pieces of length comparable to $s/8$. Equation~(\ref{eq:rectangle}) and its deviation estimate give a further loss at most $C_mD_0(s^{3/4}+1)$, except with probability
+\[
+ C_m(S+2)^2(D_0+1)e^{-c_m s^{1/8}}.
+\]
+Rounding loses only a constant per piece by interior Lipschitz continuity.
+
+Demand total connector loss at most $vs/2$. Each entire test uses $|r-Y|\le3S$ within its slab. Tests whose supports are within distance $m$ have slab indices differing by at most one and $|\Delta(a+2b')|\le7$. Hence $|\Delta a|\le9$, $|\Delta b'|\le8$. They have coarse sup-range at most $10$. Set $\zeta=16^{-4\cdot21^2}$ and
+$T=\lceil\log(2/\zeta)/\pi\rceil$. The independent tube failures cost at most $\zeta/2$; choose $s$ so connector failures cost at most $\zeta/2$. The high-density oriented-percolation bound of \cite[Lemma A.2]{JRS} yields an infinite good coarse path with positive probability. One can see the estimate by the boundary-circuit sum $\sum_{j\ge4}j(3/16)^j<1$ after selecting separated failed cells.
+
+Along this path each slab gains $vs/2$ above $f_i$. Its initial starts range over a fixed finite interval. The simultaneous shape upper bound and (\ref{eq:planes}) contradict that gain when
+\[
+ Ch(n+d)<vs/2.\label{eq:tubebudget}
+\]
+Thus the fixed-level crossing probability is at most $\pi$. The argument applies separately to either contact side. Its parameters have orders $T=O(1/\pi)$ and $D_0=O(1/(\pi b))$.
+
+\subsection{A width selected from finitely many scales}
+Let $E(s,n)$ be the event of a path in $|r|\le8s$ between levels zero and $n$, with free endpoints and score greater than $g_0n-256s$. Set $q_0=2^{-513}$. For $n\le s$ this event is certain because its threshold is negative.
+
+At $n=s^3$, multiply all $X$ in the tube by $1+z$, $z=B_0/s^2$, $B_0=4096$. Conditional on $Q$, this dilates all $W$ there. A witnessing path has score at least $s^3/4$ for large $s$, so the gain makes it a heavy crossing with $v=1$, even after its endpoint plane correction. For one exponential the likelihood ratio is
+\[
+ (1+z)^{-1}e^{zX/(1+z)},\qquad
+ \E L^2=(1-z^2)^{-1}.
+\]
+There are at most $20s^4$ variables; the second-moment logarithm is at most $40B_0^2$. Cauchy--Schwarz bounds $\Prob(E(s,s^3))$ by $e^{20B_0^2}\sqrt\pi$. In the preceding step choose $\pi=q_0^2e^{-40B_0^2}/4$.
+
+Put $A=t^{-200}$ and $k_0=\lceil\log_2 A\rceil$. For $k_0\le i\le20k_0$, let $\Lambda_i$ be the first dyadic bucket endpoint containing a rare integer length $n\in(\Lambda_i/2,\Lambda_i]$ with $\Prob(E(2^i,n))\le q_0$. The preceding bounds give
+\[
+ 2^i<\Lambda_i\le2^{3i},
+\]
+and all positive lengths below $\Lambda_i/2$ have probability greater than $q_0$. Minimize $\Lambda_i2^{-4i}$ over this finite range. At $20k_0$ it is at most $2^{-20k_0}$; through $4k_0+3$ it exceeds $2^{-16k_0-12}$. For $k_0\ge4$ a minimizer $k$ therefore satisfies $k>4k_0+3$, and
+\[
+ \Lambda_{k-j}\ge2^{-4j}\Lambda_k\quad(k-j\ge k_0).
+\]
+Write $s=2^k$, $\Lambda=\Lambda_k$, and choose its rare length $n_*$. Then $s<n_*\le\Lambda\le s^3$.
+
+\subsection{Arbitrary endpoints in a bounded box}
+In $|l|\le2\Lambda$, $|r|\le5s$ consider a path exceeding $\min_i f_i+es$. Write $M_l=\log_2\Lambda$. For
+$J\le j\le\lceil(M_l-1)/4\rceil$ use level spacing
+$d_j=2^{\max(0,M_l-4j-1)}$ and transverse bins of width $w=2^{k-j}$. The finest mesh is one and adjacent meshes have ratio at most $16$. The record inequality gives $d_j\le\Lambda_{k-j}/2$ when $d_j>1$. There are at most $C2^{5j}$ interval/bin pairs in the enlarged box $|l|\le6\Lambda$.
+
+For all real $\rho$ in a bin, connect rounded points $i=\lfloor xl+\rho\rfloor$ at its two levels. If $d_j\le8C_4j^2w$, with $C_4=2048$, nonnegative weights and a rounded ray cost at most $Cj^2w$ below either plane. Otherwise reserve $m'=\lceil C_4j^2w\rceil$ levels at each end and try $j^2$ parallel copies of
+$E(w,d_j-2m')$, spaced by $32w$. Their supports are farther than $m$ apart, and their lengths are strictly below the relevant half-bucket. Each succeeds with probability greater than $q_0$. Every point of the bin can reach every proposed entrance and receive from every exit: mismatch is at most $44j^2w$, below $\min(x,1-x)m'$. Thus one success supplies all connections in that bin with score at least $f_i-Cj^2w$, without a union over real $\rho$.
+
+All these connections are available except with probability
+\[
+ C\sum_{j\ge J}2^{5j}(1-q_0)^{j^2}.
+\]
+Extend the original endpoints to the extra outer level of the $J$ mesh, using the same rounded transverse line. Divisibility uses at most $16$ intervals at each finer scale for each end. The total loss is at most
+$Cs\sum_{j\ge J}j^2 2^{-j}$. Each join returns to the same line, so the extended path stays in an absolute-radius tube; $R=100000$ suffices.
+
+Choose $J=J_0+\lceil4\log_2(1/e)\rceil$ with a fixed sufficiently large $J_0$. The failure sum is below $q_0/4$ and the two-end loss below $es/2$. The extended path is a specified-level heavy crossing with $v=e/2$, for two signs and at most $C2^{8J}$ pairs. Apply the tube bound with $\pi=q_0/(C'2^{8J})$. Its union cost is at most $q_0/2$. Hence the arbitrary-endpoint event has probability at most $q_0$.
+
+All choices can be made uniformly before the law is selected. Decreasing $c_m$ gives
+\[
+ T\le t^{-33},\quad D_0\le t^{-34},\quad
+ (2A)^{20}\le t^{-4020}.
+\]
+On the selected widths, $s\ge t^{-200}$, the connector fluctuation loss divided by $s$ is at most $C_mt^{16}$, the support error in (\ref{eq:tubebudget}) at most $Ct^{1960}$, and the curvature loss at most $Ct^{9967}$. These are smaller than the required multiple of $e\ge t$. Polynomial unions of connector failures also vanish uniformly. The record position ensures $J$ fits in the finite mesh range. This verifies every finite test without a law-dependent shape-theorem onset.
+
+\subsection{Chronological witnesses and the contradiction}
+Cap $W$ at $M=es/[8(m+1)]$ and decrease $c_m$ so $M\ge34$. Define deterministic blocks
+\[
+ pn_*\le l\le(p+3)n_*,
+ \qquad |r-h's|\le4s,\qquad (p,h')\in\Z^2.
+\]
+A block event is either a segment exceeding a plane by $es$ within the block, or the chosen $E(s,n_*)$ crossing starting at $(p+1)n_*$ and its rounded center. The arbitrary-endpoint bound and the selected rare length price their union by $2q_0$. Both thresholds remain upper events after capping. Every heavy witness has more than $m$ collected levels: its one-step excess is at most $M+34\le es/[4(m+1)]$; the specified crossing itself has length greater than $s$.
+
+End a stage when it first reaches $2n_*$ levels or transverse displacement at least $s$. Its vertices lie in the block indexed by the floors of its starting level divided by $n_*$ and transverse coordinate divided by $s$. A witness-free transverse stage loses at least $es$ against $f$, since the slope half-gap is at least $8e$. A witness-free longitudinal stage has a middle crossing of $n_*$ levels with score at most $g_0n_*-256s$. Its transverse correction costs at most $16(2s+2)$, and the two outside pieces cost at most $2es$. It too loses at least $es$.
+
+Greedily split any other stage at the first excess $es$ above $f$. Each resulting witness has excess at most $3es/2$; the final unsplit piece has excess at most $es$. If $w$ is the maximum number of disjoint collected-level witnesses, every full stage consequently has score at most $f-es+4esw$. The final remainder costs at most $f+es+4esw$.
+
+Here is the replacement for a product-measure disjoint-occurrence bound. For a deterministic ordered list of finite block events $A_1,\ldots,A_j$, each of probability at most $p_0$, require the first collected level of each witness to exceed the preceding last level by more than $m$. Stop at the earliest possible completion of $A_1$ in the whole-layer filtration. On a stop at deterministic level $d$, the next search uses only levels at least $d+m+1$ and is independent of the history through $d$. It is a restricted version of the next deterministic block event, so its probability is at most $p_0$. Sum over $d$ and iterate. Greedy completion cannot be later than any proposed legal list. Thus the ordered-list probability is at most $p_0^j$, also for repeated block labels.
+
+For $N$ full stages there are at most $15^N$ block lists: first indices advance by $0,1,2$ and second indices change by at most two. If there are at least $\lfloor N/32\rfloor$ disjoint witnesses, retain alternate ones to get $\lfloor N/64\rfloor$ witnesses separated by more than $m$ levels. Their allocations among stages have at most $4^N$ choices. Apply the preceding bound to each prescribed list and allocation. The union is at most
+\[
+ 60^N(2q_0)^{\lfloor N/64\rfloor}
+ \le(2q_0)^{-1}(60/256)^N.
+\]
+It is summable. Almost surely every sufficiently long list has fewer than $N/32$ witnesses. Since $N\ge n/(2\Lambda)-1$, the capped shape on the rounded central ray is at most $g_0-es/(8\Lambda)$. But (\ref{eq:cap}) bounds it below by $g_0-Ce^{-M/2}$. With $\Lambda\le s^3$ and $s\ge t^{-200}$, a law-uniform decrease of $c_m$ makes
+$Ce^{-M/2}<e/(8s^2)$. This is a contradiction and proves Lemma~\ref{lem:curvature}.
+
+\subsection{Relation to the qualitative corner proof}
+The argument follows the geometry of \cite[Sections 5.3--7]{JRS}, with the following precise replacements. This comparison identifies the scope of that antecedent.
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.65\textwidth}}
+\toprule
+Source location & Replacement here\\
+\midrule
+(5.4)--(5.8), Proposition 5.3 and Lemma 5.4 & Negative short thresholds, a cubic dilation, and a finite dyadic record replace qualitative scale selection.\\
+(6.1)--(6.10) & A finest mesh of one, spacings with ratio $16$, and $O(2^{5j})$ interval/bin tests.\\
+(6.11)--(6.24) & Nonnegativity pays short joins; reserved ends and $j^2$ separated tubes supply whole-bin connections.\\
+(6.25)--(6.36), Lemma 6.8 & Only the summable tube-failure term remains; the same rounded line is used on incident joins.\\
+(6.37)--(6.42), Proposition 6.11 & A fixed loss below $es/2$ and a finite union of specified-level crossings replace a two-limit assertion.\\
+(7.1)--(7.11), Lemmas 7.2 and 7.4 & Buffered blocks, a smaller cap, and a greedy excess split give minimum witness duration and bounded overshoot.\\
+(7.12)--(7.13), Proposition 7.6 & Chronologically separated witnesses replace the iid BK inequality; $60^N$ counts the prescribed skeletons and allocations.\\
+(7.14)--(7.17), Lemma 7.7 & The slope gap gives a fixed deficit; independent exponential envelopes control removing the cap.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The source proves qualitative differentiability for iid weights. Here the finite modulus and the finite-dependence witness argument are proved explicitly; its qualitative theorem is not an additional hypothesis.
+

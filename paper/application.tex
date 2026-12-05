@@ -1,0 +1,40 @@
+\section{Two-line voting with physical northward transfer}\label{sec:row}
+\subsection{One fixed rule and reader}
+At each $(x,n)$ put two Boolean pairs in the ordinary north word, one for each sign. Blank is the four-zero word. For input $b$, every layer-zero word has sign $b$'s pair equal to $11$ and the other pair $00$. All other payloads are blank. Two additional exposed local bits advertise the two signs; initially both are zero.
+
+For one sign write $A,B$ for its coordinates. At every rate-one proposal, using only preproposal values, set
+\begin{align}
+ u&=\operatorname{maj}(A(x+1,n),A(x+2,n),B(x,n)),\notag\\
+ v&=\operatorname{maj}(B(x-1,n),B(x-2,n),A(x,n)),\notag\\
+ g_*&=A(x,n-1)B(x,n-1)A(x+1,n-1)B(x-1,n-1),\notag\\
+ A'&=u\vee g_*,\qquad B'=v\vee g_* .\label{eq:rowtable}
+\end{align}
+Do this for both signs, rewrite the local north word, and set each advertisement to the AND of that sign's two new bits. All writes are at the proposing site. The other ports and original band remain exposed but are not used. The same-layer part is Toom's two-line voting table \cite{Park}; the grant is the transfer addition.
+
+The reader selects the deepest positive chart layer on which at least $3L/4$ sites advertise one sign. If none qualifies it selects zero. It copies each selected north word through the endpoint suffix and counts, for each sign, words containing that sign's pair $11$. Larger count wins, with a fixed tie rule. Words containing both signs contribute to both counts. This costs $O(HL)$ operations and counting. The rule and reader depend on neither noise nor time.
+
+All functions in (\ref{eq:rowtable}) are increasing. Pad all local opportunities to rate $a\eta$. For an absent-sign upper comparison force both its bits to one at every mark; for a true-sign lower comparison force them to zero. The comparisons dominate all physical contents. If a slot channel leaves nonclassical data, allow every basis read arbitrary contents until the next local rewrite; the extreme words still bound those reads. The classical preparation, basis reads, and basis writes justify this comparison without assuming an unknown quantum input is protected.
+
+\subsection{An isolated discrepancy clears}
+\begin{lemma}\label{lem:island}
+For the clean rule (\ref{eq:rowtable}), on the all-zero background, a finite isolated nonblank island produced by a finite group of forced writes clears within a space-time region of diameter $C(w+\ell)$, on local native-clock events of failure probability at most $Ce^{-c\ell}$. Here $w$ bounds the initial discrepancy and the group's space-time diameter, and the full interaction footprint is included.
+\end{lemma}
+\begin{proof}
+A newly written $A=1$ has an earlier $A$ strictly to its right: from $x+1$ or $x+2$ in the same row, or $x+1$ in the preceding row through the grant. A $B=1$ has an earlier $B$ strictly to its left. These statements use preproposal values.
+
+For any fixed backward offset list, expose successive last-proposal gaps below the current time. They have fresh exponential tails. A union over lists gives lower-speed ancestry, while ordered Poisson simplex bounds give upper speed, including repeated sites. Integer endpoint tests and an $O(\ell)$ collar make these bounds local. A path leaving the collar is charged by its internal crossing witness.
+
+After elapsed time $h$, the rightmost $A$ is at most its old maximum minus $\lfloor h/128\rfloor$, and the leftmost $B$ is at least its old minimum plus that quantity, on these regular-clock tests. After $O(w+\ell)$ time the entire $A$ population lies strictly left of the entire $B$ population, over all affected layers. Upper speed bounds their support through the last forced write.
+
+The separation persists: in a clean interval the maximum $A$ cannot increase and the minimum $B$ cannot decrease. Every grant then vanishes since no site carries both coordinates. At an $A$ site the cross-vote $B$ is zero, so both right parents are required. A surviving $A$ therefore has both a pure $+1$ and a pure $+2$ backward path. Regular clocks put their hop counts between $3h/4$ and $5h/4$; their old endpoints differ by at least $h/4$. For $h$ larger than four times the old support diameter both cannot be in that support. Thus $A$ clears; reflection clears $B$. Independence between the two selected paths is unnecessary. Include every update that reads a discrepancy in the footprint, even if its output is clean. This proves the stated clearance and buffer bound.
+\end{proof}
+
+For autonomous rows, complementing both coordinates gives the same table, so the lemma also clears finite holes in an otherwise all-one autonomous row. These are the island and autonomous-hole conventions; the lemma makes no assertion about perturbations of arbitrary backgrounds. Dropping the additive south grant lowers the true sign. This supplies a source-retention comparison.
+
+\subsection{A comparison that advances to new rows}
+In a proof-only comparison, retain an autonomous true-sign sender for a slab of length $S$ and start its next receiver blank. A receiver with a continuously true triple at $x-1,x,x+1$ acquires both coordinates at its next proposal and retains them while the grant is available. In the final interval of length $\ell$ before transfer, a missing receiver proposal costs $e^{-\ell}$ per target.
+
+To ensure a persistent sender triple, dilate sender holes and opportunities in both participating rows by a fixed multiple of $\ell$. The regular-clock upper-speed event bounds every failure by that dilation. A group of at most $K$ marks has a buffered footprint $C(w+\ell)$ before transfer, after dilation, and during its subsequent clearance. Choose radii $r_j=\ell F^j$ with fixed sufficiently large $F$, and $S=\lceil100Fr_K\rceil$. Every successful group meets at most one transfer. This proves the same isolated-footprint bound for the moving comparison. These transfer dates and comparison states are analytical devices; the native rule remains (\ref{eq:rowtable}).
+
+At a read partway through a transfer, keep the last completed receiving row and evolve it to the read. Never assume the unfinished receiver has landed. For an early clean loading bound, a depth-$n$ failure has at most $3^n$ parent paths and path moment at most $2^ne^{-t/2}$. Hence $6^ne^{-t/2}$ suffices. For $n=\lfloor t/16\rfloor$ it vanishes at growing times. A local noise exclusion costs $O(\eta(t+\ell+1)^3)$, which is small through $t\le\eta^{-1/16}$. At larger times the slab argument supplies growing physical depth.
+

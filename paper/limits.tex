@@ -1,0 +1,145 @@
+\section{A planar front survives full designed noise}\label{sec:planar}
+We prove Theorem~\ref{thm:D} for $0<\eta\le\eta_0$, with $\eta_0$ chosen below. The proof includes faults on the source, deletion of the true sign, forged signs at arbitrary depths, and selection among all candidate planes.
+
+\subsection{The lifted rule}
+On $(\Z/L\Z)^3$ use the invertible coordinates
+\[
+ (x,y,n)=(i,j,i+j+k),\qquad k=n-x-y.
+\]
+North is the physical $e_3$ step. Transverse steps $(1,0,-1)$ and $(0,1,-1)$ have bounded physical range. Layers have $L^2$ sites. Prepare only sign $b$ at every layer-zero north word, with all other payloads and both local advertisements blank. The supplied band and unused ports are exposed.
+
+For each sign let $u$ be its three presence bits at offsets $(0,0),(1,0),(0,1)$ in the current plane and $w$ the same offsets in the preceding plane. At a rate-one proposal write
+\[
+ F_-(u,w)=\operatorname{maj}(u)\vee\operatorname{AND}(w)
+\]
+into the local north word and refresh its two advertisements faithfully. The reader chooses the deepest positive plane with at least $3L^2/4$ advertisements of one sign, defaults to zero, copies north words through the suffix, and counts endpoint signs. It takes $O(HL^2)$ operations.
+
+The proof also covers tables whose output for each sign lies pointwise between
+\[
+ F_-(u,w)\le F(u,w,\text{other inputs})
+       \le F_+(u,w)=\operatorname{maj}(u)\vee\operatorname{maj}(w).
+ \label{eq:sandwich}
+\]
+They must have the same initialized outputs and faithful local advertisement refresh. Added corruptible controllers may choose the intermediate output. Only the proposing site writes the word and advertisements. Constants can depend on the fixed exposure count.
+
+Pad all site opportunities to rate $a\eta$. For the displayed hardware $a=16$ is conservative. Write one at every mark in an absent-sign upper process using $F_+$, and zero at every mark in true-sign lower processes using $F_-$. Monotonicity of these two fixed bounds, rather than monotonicity of the intermediate table, gives the sandwich. The treatment of nonclassical single-slot channels is the unresolved-hit comparison of Section~\ref{sec:row}.
+
+For true-sign transport, retain autonomous NEC on a sending plane. Start a receiver blank, ignore its own majority, and write only the AND of the three sender supports at each receiver proposal. At a slab endpoint the receiver becomes the next sender. All lower ones arise through physical grants from the prepared sign. Resetting comparison planes is an analytical operation and is never performed by the apparatus.
+
+\subsection{Three half-space tests}
+Take a large integer $h$, put $T=64h$, $R=4096$, and use deterministic slabs of length $\tau\in[T,2T]$. For absence use dimension $d=3$; for source holes and delivery use $d=2$. Blocks are
+\[
+ C_h(g)=-hg+\{-h+1,\ldots,0\}^d.
+\]
+For delivery shift the receiving transverse origin by $(-1,-1)$ relative to the sender at each slab. Set $\Lambda=[-R,R]^d\cap\Z^d$ and
+\[
+ N_x=\{s\in\Lambda:s_x\ge0\},\quad
+ N_y=\{s\in\Lambda:s_y\ge0\},\quad
+ N_D=\{s\in\Lambda:s_x+s_y\le-1\}.
+\]
+There is no extra restriction on the depth coordinate.
+
+For each set $N$, start its predecessor union wholly good and everything else bad, and pin the exterior bad throughout the slab. A test passes if its target block is good at the endpoint. For delivery the receiver starts entirely bad. On an opportunity-free buffer, a successful native test makes \emph{any one} of these good predecessor unions sufficient for a good target, for every other incoming configuration and exterior history.
+
+For absence, the zero half-space $x\le0$ is invariant even for $F_+$: current center and $y$ neighbor are zero, as are the corresponding south entries. The same holds for $y\le0$. The good diagonal half-space $x+y\ge h$ is invariant. Below it, permanent zeros at the two positive-projection neighbors in both current and preceding planes force zero at the site's next proposal. All four certifying parents have larger $x+y$. There is therefore a directed, finite certification recursion; depth feedback does not make it circular.
+
+For source retention, full coordinate half-spaces persist under autonomous NEC. For delivery, the $(-1,-1)$ grid shift puts every support above the shifted coordinate face inside the good sender half-space. Without this shift a boundary support could lie one site outside. In the diagonal case sender supports for the target have $x+y\ge-2h$, so at most $3h$ certification steps are needed; allow $4h$.
+
+Expose certification dates in decreasing $x+y$. Each new site's wait after its parents are certified is a fresh unit exponential. The at-most-four-parent path union and the moment at $1/2$ give
+$8^{4h}e^{-\tau/4}$ for certification later than the midpoint. A receiver proposal in the last half-slab transmits and retransmits the true sign; its no-proposal cost is $e^{-\tau/2}$.
+
+A pinned-boundary discrepancy needs an ordered chain of at least $Rh$ nonself native steps. There are at most five choices per step. The simplex bound gives
+\[
+ (5\tau)^{Rh}/(Rh)!
+ \le(5e\cdot128/4096)^{Rh}\le2^{-Rh}.
+\]
+This bound uses Poisson factorial moments for a prescribed site list, so repeated sites cause no independence error. Counting the three tests, targets, and possible sender supports yields
+\[
+ u_h=32(h+1)^3(2^{-4h}+2^{-32h}+2^{-4096h}).\label{eq:uh}
+\]
+The physical window has at most $B_h=2((2R+1)h)^3$ sites, including both planes when needed. A coarse cell is forced if its native test fails or its window has any padded mark. Thus
+\[
+ \delta\le u_h+2TB_ha\eta.\label{eq:delta}
+\]
+Residues modulo $2R+1$ in each of three coordinates give
+$Q=(2R+1)^3$ colors with disjoint spatial windows within a slab. Different slabs use disjoint time increments, even when a receiver becomes a sender. Hence cells of any one color are independent. Actual payloads and noise contents have disappeared from this probability calculation.
+
+\subsection{The coarse eroder and its contour}
+With one meaning block error, clean outputs are bounded by
+\[
+ \Phi(X)(g)=\bigwedge_{N\in\{N_x,N_y,N_D\}}
+                      \bigvee_{s\in N}X(g+s).
+\]
+For a finite error island, $\max g_x$ and $\max g_y$ cannot increase, and $\max(-g_x-g_y)$ decreases by at least one per nonempty update. Their sum is nonnegative whenever the set is nonempty. Thus $\Phi$ erodes finite islands in both $d=2$ and $d=3$.
+
+We use the following deterministic implication of the contour construction \cite[Theorem 22 and Lemmas 38, 40]{SST}, in the buffered form of \cite{Eroders}. An error at a coarse root from a good initial state implies a nearest-neighbor space-time walk of length $\ell$ visiting $s$ distinct forced cells, with
+\[
+ 1+\ell\le Cs,\qquad
+ C=1+6(3R+1)(1+4R).\label{eq:walk}
+\]
+Here the three polar forms are $g_x,g_y,-g_x-g_y$. Their minimum advances sum to one, their adverse ranges sum to at most $4R$, and the one-norm stencil radius is at most $3R$. The contour has three charges and at most $(1+4R)(s-1)$ edges per charge. Traverse an interpolated spanning tree twice to obtain (\ref{eq:walk}). Its distinct-sink condition gives distinct forced cells. The deterministic statement applies to the full coarse recursion just constructed; the physical asynchronous process is not being identified with a synchronous random automaton. Extend the trajectory as good before its finite initial time to handle that boundary.
+
+For $D=d+1\le4$, count walks and subsets of visited vertices. At least $s/Q$ forced cells have one fixed color, and their independent tests price them by $\delta^{s/Q}$. The resulting length-$\ell$ union is bounded by
+\[
+ [4D\delta^{1/(CQ)}]^{\ell+1}.\label{eq:walkprice}
+\]
+Choose $h=16CQ$. For $h\ge64$, $96(h+1)^3\le2^h$, so (\ref{eq:uh}) gives $u_h\le2^{-3h}$. If
+\[
+ a\eta\le2^{-h}/(4TB_h),
+\]
+then $\delta\le2^{-h}$ and
+$16\delta^{1/(CQ)}\le1/4096$. The rooted walk sum is at most $1/4095$, comfortably below the mean bound $1/64$ used next. This proves local stability for the full three-dimensional absent sign and for both true-sign comparisons. A planar one-point estimate alone would miss native grants of counterfeit signs from another depth.
+
+\subsection{Torus injection and selection of a plane}
+For $t\ge T$, set $J=\lfloor t/T\rfloor$ and use $J$ equal slabs of length $t/J\in[T,2T]$. The true lower process reaches physical plane $J$. For $t<T$ the source suffices; an artificial slab ending at $t$, with added past comparison marks, bounds its holes and absent errors from above at time zero. No negative-time physical preparation is needed.
+
+Since $t\le L/256$, a single-root backward cone, including buffers, has coordinate span at most
+\[
+ 2JRh+2J+2h.
+\]
+For $L\ge L_0=16(R+1)h$, its ratio to $L$ is at most
+\[
+ 1/2+1/8192+1/32776<1.
+\]
+The depth planes $0,\ldots,J$ do not wrap. Thus every root estimate lifts injectively. The blocks need not tile the torus or divide $L$; root-dependent translations suffice.
+
+Put $m_L=\lceil L^{1/4}\rceil$ and truncate witness walks before length $m_L$. The long-walk tail per query is at most $2^{-m_L}$. A short indicator has expectation below $1/64$ and uses only tapes within transverse radius
+$b_L=(m_L+R+3)(h+1)$. Indicators at separation greater than $2b_L$ are independent. On a plane,
+\[
+ \operatorname{Var}(\text{mean indicator})
+       \le(4b_L+1)^2/L^2.
+\]
+The gap to $1/8$ is $7/64$. Chebyshev, a union over at most $H+3$ payload planes, and the long-walk union
+$(H+3)L^2 2^{-m_L}$ give failure $O_h(L^{-1/2})$. This simultaneously controls false payloads on every chart plane and the true source and moving plane. Plane area $L^2$ is essential to this particular summation.
+
+A positive-plane advertisement mismatch requires a padded mark after the last local proposal. Its probability is bounded by the local clock event
+\[
+ \frac{a\eta}{1+a\eta}(1-e^{-(1+a\eta)t})\le a\eta.
+\]
+These containing clock events, rather than the actual mismatches, are independent over sites. With $a\eta\le1/64$, the same $1/8$ threshold and layer union add $O(1/L)$.
+
+On the resulting event every plane has at most $1/8$ false payloads, and the necessary true planes have at least $7/8$ true payloads. False advertisements occupy at most $1/4$ of a plane. The moving true plane advertises at least $3/4$, so the selected cut is at least $J$. Every qualifying positive plane has at least $5/8$ true payloads and at most $1/8$ false payloads. Ideal suffix copies preserve the margin of at least $1/2$. The default source has at least $7/8$ true payloads. Integer rounding preserves all margins. This proves correctness and the physical-cut assertion.
+
+\subsection{A uniform small-noise bound}
+At $\eta=0$, source truth persists, the absent sign remains absent, and positive advertisements are faithful at every proposal history; decoding is exact. With no padded mark anywhere, the same is true. Thus on every size,
+\[
+ \Prob(\mathrm{error})\le a\eta L^3t\le(a/256)\eta L^4.
+\]
+For $L\ge L_0$, the density proof gives the other bound $K_hL^{-1/2}$. Decrease $\eta_0$ so $\eta_0^{-1/8}\ge L_0$. For $L\le\eta^{-1/8}$ the first bound is at most $(a/256)\eta^{1/2}$; above that split the second is at most $K_h\eta^{1/16}$. Enlarge $K$ and cap at one. This proves Theorem~\ref{thm:D}, including small, wrapped charts and $H=0$.
+
+For explicit sufficient constants put
+\[
+ A_h=(R+5)(h+1),\quad D_h=4A_h+1,\quad
+ K_h=\left\lceil\frac{2048D_h^2+512}{49}\right\rceil+8192\,14!,
+\]
+and take
+\[
+ K=\max(K_h,a,1),\qquad
+ \eta_0=\min\left\{
+ \frac{2^{-h}}{4TB_ha},L_0^{-8},(64a)^{-1},1\right\}.
+\]
+The long-walk prefactor uses
+$e^{x/2}\ge(x/2)^{14}/14!$ with $x=L^{1/4}$; the other terms are the preceding variance and advertisement bounds.
+
+The parity full-word field of Section~\ref{sec:saturation} is included in these upper comparisons. At sufficiently small fixed noise it cannot saturate this device by a legal read with probability tending to one. The two transverse coordinate faces and advancing diagonal explain why that interval-growth proof does not transfer. They prove sufficiency of the planar record, not necessity among every possible thinner design.
+

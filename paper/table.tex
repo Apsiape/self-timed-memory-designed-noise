@@ -1,0 +1,60 @@
+\section{Finite order codes and arbitrary polynomial horizons}\label{sec:powers}
+\begin{theorem}\label{thm:powers}
+For every fixed $A>0$ there is a fixed finite rule and reader whose error tends uniformly to zero over all full fields, all charts, both inputs, and deterministic $t\le\min(H/32,\eta^{-A})$. Each fixed member of the construction admits a static field coupling its entire two-input states in $O_{R,\eta}(\log L)$ at fixed $\eta>0$.
+\end{theorem}
+\begin{proof}
+Choose integers $q>2A$, $q\ge2$, and $2s>2A$. Each of two rails consists of $2q-1$ separately exposed Boolean shares. Decode a rail at threshold $q$ and repair all its shares at every proposal. The decoded stages are dormant $00$, live zero $10$, live one $01$, and finished $11$. A dormant site accepts the sign of a live south parent. A live site retires only when its north child is non-dormant. A proposal entering, retaining, or leaving a live stage writes its sign to its north slot.
+
+Source recognition uses tags. Both ordinary slots in each source site are initially tagged with the input sign. A dormant proposal tests the $s$ transverse sites at offsets $0,\ldots,s-1$ and launches only if all $s$ pairs carry the same tag. This has priority over a parent handoff. No native proposal produces tags; east slots are always blanked and a still-dormant north slot is blanked. A finished proposal removes any remaining tag, preserving blank. Every proposal writes only at its own site. On small tori repeated stencil sites are handled separately below.
+
+The reader finds the consecutive processed prefix in each lane, beginning at zero. It copies the last prefix word through the remaining suffix. A remote island beyond the first dormant site is overwritten. Tagged and ordinary signs vote alike; blank abstains.
+
+A rail's decoded value can change between repairs only after $q$ distinct shares receive opportunities. Include a second omission budget by using rate $2\eta$ per control. For a specified set of $q$ shares and a specified last hit, integrating its intensity against the native backward age $U$ gives at most $(2\eta)^q(q-1)!\,t$, since $U$ is bounded by an independent unit exponential. Summing over last shares, subsets and both rails gives
+\[
+ C_q\eta^qt,\qquad C_q=2\binom{2q-1}{q}q!\,2^q .
+\]
+This pays for forged repair quorums before their amplification.
+
+At a nonsource, tags require both slots to have been hit since the last proposal. At a fixed time their necessary clock probability is at most
+\[
+ \E(1-e^{-\eta U})^2
+ =\frac{2\eta^2}{(1+\eta)(1+2\eta)}\le2\eta^2.
+\]
+Across $s$ distinct sites the clock prerequisites are independent. Inserting a prospective center proposal at a deterministic time leaves its past unchanged. Integrating its unit intensity bounds false source tests by $t(2\eta^2)^s$, regardless of correlated contents.
+
+Put $\ell=\log(1/\eta)$ and $W=2\ell$. Protect the $2s$ genuine source slots until $W$ and require their first native proposals by $W$. This costs $4s\eta\ell+s\eta^2$. Test a lane from $-m$ to $\min(H,m)+1$, with $m=\lceil4t+4\ell\rceil+2$, counting each torus site once. A signal from outside the southern guard, or clean positive overrun beyond the upper guard, requires $m$ ordered proposals. Each tail is at most $e^t2^{-m}\le\eta$. On a clean reference history the live head's age since its last rewrite has mean at most one. Its slot exposure costs at most $\eta$. Dormant blanking gives the same bound for an abstaining source. Archive exposure after overrun costs at most $\eta/8$ by the independent overrun estimate of Section~\ref{sec:model}. Consequently a conservative bound per lane is
+\begin{align}
+ d(t,\eta)\le{}&4s\eta\ell+s\eta^2+5\eta \notag\\
+ &+(8t+8\ell+8)t
+       [C_q\eta^q+2^s\eta^{2s}].\label{eq:lane}
+\end{align}
+These are unconditioned exclusions on clocks, so favorable earlier exclusions do not create an independence assumption.
+
+Among disjoint length-$s$ source neighborhoods a designated center is earliest with probability $1/s$. Its clean vote is available before launch and is transported afterwards. With probability $1-O_s(1/L)$ there are at least $L/(4s^2)$ such votes. Fewer than $L/(8s^2)$ charged lanes leave a correct strict majority. Markov gives the additional error $8s^2d$. Split sizes at $B_\eta=\lceil\ell\rceil+2s$. For $L\ge B_\eta$, the winner-count bound is at most $16s^2/B_\eta$. For $L<B_\eta$, charge every opportunity on the whole torus through $H/32$; total intensity is at most $8q\eta L^2$, hence cost at most $q\eta B_\eta^3/32$. These three terms tend to zero at $t\le\eta^{-A}$. Zero noise and $H=0$ are exact.
+
+For the converse, give every share a rate-$\eta$ set-to-one tape and every residual slot and passive register a fixed reset tape. In a unit of native silence, hits on $q$ fixed shares of a rail have probability at least
+\[
+ p=e^{-1}(1-e^{-\eta})^q\ge\frac{\eta^q}{3\,2^q}>0.
+\]
+Under this field decoded rails are inflationary. The two quorums can lock in different units. Once both lock, a proposal fills all shares with the legitimate finished word. A finished site cannot recreate data from blank. First lock all rails, then refresh every native word, then reset all residual registers. For $N=L^2$ sites and a bounded number $d_R$ of residual factors the failure is at most
+\[
+ 2N(1-p)^{\lfloor t/3\rfloor}
+       +Ne^{-t/3}+d_RNe^{-\eta t/3}.
+\]
+This is $o(1)$ at $t=C_{R,\eta}\log L$ with a sufficiently large constant. It couples every readable register and defeats every subsequent reader.
+\end{proof}
+
+For these order codes a sharper statement concerns their implemented prefix reader. Clock certificates in (\ref{eq:lane}) depend on at most $s$ adjacent lanes, so their total variance is at most $(2s-1)L$. With $r_*=\min(q,2s)$, a sufficiently small constant times $\eta^{-r_*/2}$ leaves the certificate mean below the voting margin. Chebyshev and the same size split give uniform success.
+
+When $2s\ge q$, a large constant times $\eta^{-q/2}$ instead causes the prefix reader to fail on input zero. Put one-sided sign-one share marks in the fixed band $[m,2m]$, with $m=\lceil C\eta^{-q/2}\rceil$. True zero reaches its bottom before $m/2$ with probability at most $e^{m/2}2^{-m}$. Before then the band has at least $m\lfloor m/2\rfloor$ independent site-unit forgery trials. The missing-barrier probability is at most $\exp[-C^2/(9\,2^q)]$. A barrier quorum is irreversible. Premature retirement that could leave a dormant gap costs $O_q(m\eta^q)=o(1)$. Ordered proposals fill the prefix past the band by $8m$ except with an exponential tail. Its final sign is one. Choose $C$ to put the exceptional-lane mean below the vote margin and use finite-range variance. This proves the scale $\Theta_{q,s}(\eta^{-q/2})$ for that decoder when $2s\ge q$. It is distinct from the full-state coupling bound.
+
+\subsection{A support-restricted linear interval}
+For two triples ($q=2$), suppose at most one share in each triple can be damaged, and at most one member of each transverse band triple can be damaged. These restrictions apply to the union of all fault tapes. The two live words have distance six, and each rail's majority is invariant under every permitted fault. A proposal repairs it in one step. Recognize the source with the majority band boundary. Source loading, live refresh, and overrun exposure cost at most $3\eta$ in total, uniformly through $H/32$.
+
+A variant allows all registers in a fixed hostile set of at most $\rho L$ columns to have unrestricted full noise. Outside it retain the share restriction and intact band flags. At most another $\rho L$ centers have both transverse neighbors hostile: map each to its left hostile neighbor. Thus at most $2\rho L$ votes are arbitrary. Other wrong votes have expected count at most $3\eta L$. For $\rho<1/4$,
+\[
+ \Prob(\mathrm{error})\le
+ \min\left(1,\frac{3\eta}{1/2-2\rho}\right).
+\]
+At $\rho=1/8$ the coefficient is $12$. The support restrictions, rather than a weak rate bound alone, protect the quorums.
+

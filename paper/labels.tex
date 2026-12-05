@@ -1,0 +1,84 @@
+\section{A static field eventually saturates the row rule}\label{sec:saturation}
+Fix $0<\eta\le1$. At every site reset the entire exposed north word to $1111$, with rate $\eta$ for even $x$ and $\lambda=\eta/2$ for odd $x$. All other noise rates are zero. Take $L$ through multiples of $\operatorname{lcm}(256,p_{\rm port})$, where $p_{\rm port}$ is the fixed port period, and set $H=L/8$. This is one single-slot replacement, legal under Definition~\ref{def:full}, and the field is fixed for both inputs and all times.
+
+Couple both inputs with the same tapes. In each row run an auxiliary pair $A,B$ from $00$, using the two native majorities of (\ref{eq:rowtable}) without grants and setting both bits to one at every reset. Monotonicity and the positive grants put it below both physical signs in either input. Forcing this auxiliary pair to $11$ throughout every row forces every physical north word to $1111$.
+
+\subsection{A growing interval}
+\begin{lemma}\label{lem:growth}
+If the auxiliary interval $[-w,w]$ is full at a deterministic date, $w\ge1024$, then after $h=w/64$ it contains
+$[-w-d,w+d]$, $d=\lfloor w/512\rfloor$, except on a local tape event of probability at most
+\[
+ D(w)=16(w+1)e^{-\lambda w/8192}.
+\]
+The test reads only the window $[-2w,2w]$ and that time slab.
+\end{lemma}
+\begin{proof}
+On the left half a missing $A$ must have a native loss with a missing right parent. Backtrack losses until the path exits the old interval. It needs at least $m_w=\lceil w/2\rceil$ ordered rings, moving $+1$ or $+2$ each hop. For a specified offset list the first $m_w$ sites are distinct. The ordered-simplex price, summed over at most $2^{m_w}$ lists, is at most
+$(2eh/m_w)^{m_w}\le(e/16)^{m_w}\le4^{-m_w}$ per start. This controls losses at any time in the slab.
+
+Next add sites $-w-1,\ldots,-w-f$, $f=\lfloor h/4\rfloor$, at their successive first proposals. Persistent right parents keep $A$ one. These waits are fresh exponentials. The chance they take more than $h/2$ is at most $2^fe^{-h/4}\le e^{-h/16}$. On this event's complement, the final half-slab has an $A$ collar through $-w-f$.
+
+For each target in $[-w-d,0]$, trace backward one site left at every most recent native ring during the final $h/32$ units. Stop if it takes more than $\lfloor h/16\rfloor$ steps. The excess probability is at most $e^{-h/128}$ by the Poisson moment at $\log2$. A retained path stays inside the $A$ collar because $d+\lfloor h/16\rfloor\le f$. Conditional on the native tapes alone, its reset segments total $h/32$ and miss every reset with probability at most $e^{-\lambda h/32}$.
+
+A reset supplies $B=1$ on that segment. At the next forward crossing the predecessor supplies $B(x-1)=1$ and the destination already has $A(x)=1$. These are two votes, so $B$ propagates to the target. Between crossings there is no native ring on that segment; later resets preserve it. The calculation conditions on native tapes, not on success of overlapping reset tests.
+
+Reflect for the right half and exchange $A,B$. There are at most $16(w+1)$ terms, each bounded by $e^{-\lambda h/128}$. This gives $D(w)$. All paths and stopped tests lie in the declared window. Temporary losses are permitted; the conclusion is an endpoint gain.
+\end{proof}
+
+\subsection{Seeds cover every site at one common date}
+Set
+\[
+ \beta=\lambda/8192,\quad b_0=\lceil1/\beta\rceil,\quad
+ k_0=\lceil\log_2(2b_0)\rceil,\quad w_0=16b_0k_0 .
+\]
+Starting at $w_0$, increase $w$ by $\lfloor w/512\rfloor$ per stage, spending $w/64$ time. For $w\ge1024$ the increment lies between $w/1024$ and $w/512$, so total growth time to width $w_J$ lies between $8(w_J-w_0)$ and $16(w_J-w_0)$.
+
+Grouping all possible integer widths into bins of length $b_0$ gives
+\[
+ \sum_{w\ge sb_0}D(w)\le32b_0^2(s+2)2^{-s}.
+\]
+At $s=16k_0$, use $b_0\le2^{k_0-1}$ and
+$16k_0+2\le18\,2^{k_0-1}$. The tail is at most $72\,2^{-13k_0}<1/4$.
+
+One seed unit with no native proposals and at least one reset at each of $2w_0+1$ sites has probability at least
+$(\lambda/6)^{2w_0+1}$. Future slab increments are fresh at deterministic dates. Thus a trial from any input succeeds through a requested width with probability at least
+\[
+ q_*=\tfrac12(\lambda/6)^{2w_0+1}.
+\]
+Put $\ell_L=\lceil\log_2L\rceil$,
+$W=\max(w_0,8b_0\ell_L)$, and let $w_*$ be the first stage width at least $W$. Take
+\[
+ S_*=8w_*+1,\quad M_*=\lceil6\ell_L/q_*\rceil,\quad
+ R_*=M_*S_* .
+\]
+For each target, test centers $x+jS_*$, $1\le j\le M_*$. Their radius-$2w_*$ windows are disjoint for sufficiently large $L$, since $R_*=O_\eta(\ell_L^2)=o(L)$. Failure per target is at most $e^{-6\ell_L}\le L^{-6}$; all $L^2$ targets cost at most $L^{-4}$.
+
+Let $w_J$ first reach $R_*$. Require every prospective center to pass every later stage from $w_*$ to $w_J$. A union over all centers costs at most
+$32b_0^2(8\ell_L+2)L^{-6}$. This avoids conditioning on the center later selected for each target. Its successful interval covers that target at the same deterministic date
+$s_J=1+\sum_{j<J}w_j/64$. All north words are then full and remain full. In another $6\ell_L$ units every site refreshes its advertisements except with probability at most $L^{-4}$. Therefore at $t_L=s_J+6\ell_L$ the two complete physical states agree except with probability
+\[
+ \delta_L=2L^{-4}+32b_0^2(8\ell_L+2)L^{-6}\longrightarrow0 .
+\]
+Flags, east slots and other passive state already agree. The clocks have no readable tick archive. Common future tapes preserve equality.
+
+For all sufficiently large compatible charts,
+$t_L\le30000(b_0/q_*)\ell_L^2=o(L)<H/32$. Every reader's two output laws are $\delta_L$-close, so its two errors sum to at least $1-\delta_L$. This proves the second part of Theorem~\ref{thm:C}. The row reader's fixed tie choice errs on its disfavored input with probability at least $1-\delta_L$.
+
+The coefficient is nonphysical at small noise:
+\[
+ \log(b_0/q_*)=\log(2b_0)+(2w_0+1)\log(12/\eta)
+       =\Theta(\eta^{-1}\log^2(2/\eta)).
+\]
+It exceeds the finite-horizon scale supplied earlier. The two statements take different limits: the retention theorem sends $\eta$ to zero uniformly over its time window; saturation fixes $\eta$ and then sends $L$ to infinity. They leave intermediate times unresolved.
+
+\subsection{The precise class extension}
+The proof extends to finitely many Boolean pairs in one exposed word when each native pair is bounded below by the two preproposal row majorities for every exterior, and one reset makes all pairs full. Joint fullness must specify the complete word. Only the proposing site writes that word. Other readable active registers, including controllers and any timing records, must be overwritten at their own site's proposal by a fixed function of common passive data and saturated words. Other sites must not reintroduce discrepancies into refreshed registers. Site-local writes to all active registers suffice.
+
+Restricting only slot writes is insufficient. Add controller bits $c_x$, initially zero, with simultaneous proposal writes
+\[
+ c'_x=0,\qquad
+ c'_{x+1}=c_{x+1}\vee c_x\vee(A_x^1\wedge\neg A_x^0).
+\]
+Leave their noise rates zero. Each proposal clears its own controller but passes a marker to its neighbor. Input zero creates none by monotone sign dominance. Input one creates a source marker with probability at least
+$e^{-1}(1-e^{-1})$ per independent source test in the first unit. Once present, the last marker never disappears. A chart scan distinguishes the inputs with probability tending to one even after word saturation. The local-controller-write condition is therefore essential for this same-field class conclusion.
+

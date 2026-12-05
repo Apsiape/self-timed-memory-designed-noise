@@ -1,0 +1,67 @@
+\section{Can a memory supply its own timing?}\label{sec:intro}
+A clock tells an error-correcting memory when to repair a damaged word and when to move it. What happens when that clock is removed? We ask this for a medium whose sites have finitely many states and update at independent Poisson proposal times. The rule can inspect nearby registers. It cannot inspect elapsed time. Every control register is exposed to noise.
+
+An omission lets a ready control flag advance while skipping the data operation it was meant to trigger. A passive wire holds its data without repairing them until the next operation arrives. A designed field fixes different weak fault rates at different locations; a random field draws those rates from a stated stationary law.
+
+The distinction between random and designed noise then matters. A small spatial variation in omission rates can change when a self-timed front arrives. Data waiting for that front remain exposed. We prove that a static design of arbitrarily small strength can make every path wait long enough to lose its input. For independent random omission rates, and more generally for fixed-radius stationary local functions of independent variables, the same architecture supports reliable memory at every depth. Statistical translation invariance keeps the mean front flat. Concentration and path geometry control the fluctuations around it.
+
+Active repair changes the answer again. A row can carry its bit in a moving, repeatedly repaired word. One fixed row rule lasts longer than every fixed inverse-noise power as noise tends to zero. Yet a static field eventually installs both competing signs throughout the device and erases it before a legal late read. A planar front in a three-dimensional medium has error at most $\min(1,K\eta^{1/16})$ through the whole read interval under every full single-register field of strength at most $\eta$, for $0<\eta\le\eta_0$.
+
+A separate blank-reset criterion applies to isolated lanes with uniformly bounded paired disagreements, including still-readable archives. For interacting lanes, the entire remaining paired disagreement set must be controlled. At the chosen read, an ideal procedure may finish the remaining prescribed transfers and decode the stored bit. The estimates concern each predetermined read time separately and assume exact preparation, local proposal clocks and readout.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\draw[rounded corners] (0,0) rectangle (4.15,2.8);
+\node[align=center] at (2.075,2.48) {Passive wires};
+\draw[->] (.45,.5)--(3.7,.5) node[midway,below] {front advances};
+\foreach \x in {.65,1.25,1.85,2.45,3.05,3.65}
+ {\draw[blue!60!black] (\x,.8)--(\x,1.75);}
+\draw[very thick,red!70!black] (.5,1.1)--(1.15,1.6)--(1.8,1.1)--(2.45,1.6)--(3.1,1.1)--(3.7,1.6);
+\node[align=center] at (2.075,2.02) {designed long waits};
+\draw[rounded corners] (4.4,0) rectangle (8.55,2.8);
+\node at (6.475,2.48) {Repair along a row};
+\draw[thick,->] (4.8,1.1)--(8.15,1.1);
+\foreach \x in {5,5.55,6.1,6.65,7.2,7.75}
+ {\fill[blue!60!black] (\x,1.1) circle (.09);}
+\draw[red!70!black,thick] (5.55,.85) rectangle (7.2,1.35);
+\node[align=center] at (6.475,1.95) {long retention;\\eventual saturation};
+\draw[rounded corners] (8.8,0) rectangle (12.95,2.8);
+\node at (10.875,2.48) {Repair across a plane};
+\foreach \x in {9.25,9.9,10.55,11.2}
+ {\draw[blue!60!black] (\x,.5)--(\x+.75,1.5);}
+\foreach \y in {.5,.83,1.16,1.5}
+ {\draw[blue!60!black] ({9.25+.75*(\y-.5)},\y)--({11.2+.75*(\y-.5)},\y);}
+\draw[->,thick] (11.75,.6)--(12.5,1.3);
+\node[align=center] at (10.875,2.02) {small error at\\each legal read};
+\end{tikzpicture}
+\caption{The support of the live record changes the proof. Passive wires accumulate exposure. Row repair removes isolated defects but permits growing counterfeit intervals. Two transverse constraints protect the planar front.}
+\label{fig:picture}
+\end{figure}
+
+An apparent objection is that asynchronous reliable memories already exist. They do. Toom proved stability for synchronous monotone eroders, and continuous-time stability is known under additional hypotheses \cite{Toom,Gray}. G\'acs constructed asynchronous reliable computation with a self-organizing hierarchy \cite{Gacs}. Our negative theorem concerns a specified once-firing chart with passive waiting slots. It is not an impossibility theorem for asynchronous computation. Our positive results concern a prepared bit, finite charts, and a stipulated ideal completion reader.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}>{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.39\textwidth}}
+\toprule
+Live record & Noise & Conclusion\\
+\midrule
+Passive chart wires & Designed rule-relative omissions and slot resets & Every device loses its input on large charts.\\
+Passive chart wires & iid omission rates, or a common fixed-radius local function of iid innovations; independent slot opportunities & Annealed encoded-memory bound at every compatible depth, below a radius-dependent threshold.\\
+Quorum order-code family & Full single-register designed noise & Any prescribed polynomial horizon is possible; a finished-word field erases each fixed member.\\
+Two-line voting rows & Full single-register designed noise & One fixed rule exceeds every fixed inverse-noise power, but later saturates.\\
+Isolated lanes & Constant blank resets; uniformly bounded paired disagreements, including archives & The reset criterion gives erasure at positive linear reads.\\
+Planar voting front & Full single-register designed noise of strength at most $\eta$, $0<\eta\le\eta_0$ & One fixed three-dimensional rule works through the whole read interval.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What is recovered and what is added.}
+The exponential last-passage shape and its variational propagation through inhomogeneous media are established results \cite{Johansson,GKS,Calder,Ciech}. We recover that geometry and use it to build a universal information cut. The two-line voting table is Toom's, as studied by Park \cite{Park}. Its noiseless erosion and long finite relaxation are antecedents; the asynchronous north-grant rule, chart-wide reader, and static full-state saturation below are the results proved here. The planar proof uses the deterministic contour theorem of Swart, Szab\'o and Toninelli \cite{SST} and the buffered continuous-time comparison of \cite{Eroders}; its new ingredient is the full-volume counterfeit comparison together with transport and selection of a physical receiving plane.
+
+The random-rate proof refines the corner-exclusion argument of Janjigian, Rassoul-Agha and Sepp\"al\"ainen \cite{JRS}. We give a finite, law-uniform curvature estimate and replace its product-measure witness bound by a chronological argument for finite dependence. The prepared hierarchy and its deterministic recovery conditions come from \cite{Line}; the new work controls the self-timed schedule and waiting-wire faults. The dense robust-memory theorem of \cite{Dense} concerns synchronous transition kernels and invariant laws. It does not furnish this prepared, transported, finite-chart conclusion. The autonomous memory in \cite{Autonomous} concerns a different four-dimensional quantum system.
+
+\paragraph{Reading guide.}
+Section~\ref{sec:statements} states the four main conclusions. Section~\ref{sec:model} fixes the noise and reader. Readers interested in mechanisms can continue with the designed cut, the row construction, and the planar construction in Sections~\ref{sec:designed}, \ref{sec:row}, and \ref{sec:planar}. The finite curvature proof in Section~\ref{sec:curvature} is self-contained apart from homogeneous exponential passage and a high-density oriented-percolation estimate. The hierarchy's deterministic decoder is a stated import in Section~\ref{sec:randomfront}. The appendix records that trust base and the finite arithmetic.
+\begingroup\small\tableofcontents\endgroup
+

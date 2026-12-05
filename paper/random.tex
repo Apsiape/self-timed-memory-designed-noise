@@ -1,0 +1,28 @@
+\section{What symmetry explains, and what it does not}\label{sec:symmetry}
+Theorem~\ref{thm:B} allows genuinely dependent rates. For example a bounded-radius moving average of iid bounded variables has nonzero covariance through its range. Local functions can also reproduce a prescribed finite designed patch on windows with positive probability. What the theorem fixes before choosing the threshold is the radius. It supplies no threshold uniform over growing radii.
+
+Stationarity makes the expected height correction of an evolved flat or affine plane constant along a level. Finite dependence permits concentration, independent separated tube trials, and chronological witness pricing. Theorem~\ref{thm:A} defeats the common-mean premise with a coherent spatial design. These are the proved reasons for the distinction. Symmetry by itself is not a general memory theorem.
+
+Here is a counterexample to a broader response principle. On an even interval of volume $V$, define
+\[
+ \Theta_{[a,a+V)}(h)=V^{-1/2}
+       \sum_{j=a}^{a+V-1}(-1)^j h_j.
+\]
+Translation acts on the mode by its parity sign. Constant fields have zero response; the single checkerboard field $h_j=\eta(-1)^j$ gives $|\Theta|=\eta\sqrt V$. Changing one site changes it by at most $2\eta/\sqrt V$. Declare damage when $|\Theta|\ge1$. For iid symmetric $\pm\eta$ fields the centered response converges in law to a normal variable of variance $\eta^2$. Its damage probability tends to a strictly positive number at every fixed $\eta>0$. Thus an unbounded designed response, translation equivariance, centering, a bounded-differences estimate with exponent $1/2$, and a growing damage volume do not imply a stretched-exponential random protection estimate.
+
+A valid concentration statement needs more. For a radius-$r$ factor, if a centered response on $V$ sites changes by at most $A\eta V^{-\kappa}$ per field site, with $\kappa>1/2$, only $O_r(V)$ innovations affect it and each affects $O_r(1)$ field sites. Bounded differences then gives
+\[
+ \Prob(|\Theta|\ge1)\le
+ 2\exp[-c_rV^{2\kappa-1}/\eta^2].
+\]
+A physical conclusion additionally needs a link between that event and a decoder. The front proof supplies its own such link; the abstract response analogy does not replace it.
+
+Reuse of hardware is also a separate question. At repeated visits to one address with fixed rate $Q$, let $Y_j$ be its omission-winner indicator and $W_j$ its fresh service. Conditional on $Q$ the visits are independent, but unconditionally
+\[
+ \operatorname{Cov}(Y_j,Y_{j+k})
+   =\operatorname{Var}\!\left(\frac Q{1+Q}\right),\qquad
+ \operatorname{Cov}(W_j,W_{j+k})
+   =\operatorname{Var}\!\left(\frac1{1+Q}\right).
+\]
+These persist at every return period. They vanish for distinct iid addresses. This establishes persistent local fluctuations under reuse, not a change of logical survival exponent. Such an exponent would require a waiting-wire and decoder-certificate analysis for the reused physical addresses.
+

@@ -1,0 +1,90 @@
+\section{Other sufficient conditions for designed erasure}\label{sec:classes}
+A forged word alone is not a universal erasure theorem. The following results specify when a static field controls the entire readable state. In this section $R$ is fixed, $\eta>0$ is fixed, $H\asymp L$, and every bit-bearing active register is included in the stated dynamics. Other registers must agree in the coupling or be passive and reset. Polylogarithmic deadlines then precede the late legal read.
+
+\subsection{Scalar monotone rules}
+Consider a deterministic increasing Boolean on-site update with a finite stencil in the plane, started with payload only on the prepared row.
+
+\begin{proposition}\label{prop:scalar}
+If the rule is invariant under spatial inversion, a static single-register field couples the whole state in $O_{R,\eta}((\log L)^2)$ with probability tending to one. The same holds for an increasing self-dual scalar rule whose stencil has at most one nonzero offset on each line through the origin; the center is allowed.
+\end{proposition}
+\begin{proof}
+For a generic normal $u$, let $E_u$ be the strictly positive-side offsets and write $V(u)=f(1,E_u)$ for retention of a live center. In the inversion case, rejection of one generic half-plane implies rejection of its reverse. A surviving updated one then needs supporters on both strict sides. The blank-wedge argument below supplies an expanding empty cut.
+
+Otherwise every generic half-plane retains a live center. Choose a finite lattice polygon with generic outward normals. At sufficiently large fixed dilation, a lattice point near its boundary is close to at most two adjacent faces. An inward generic retaining half-stencil lies inside both faces and the remaining distant faces. Thus an occupied translate of this polygon retains itself against every exterior. Native silence and single-site one-marks nucleate each translate with a positive fixed probability. Spaced trials and a unit-window union bound cover the torus in $O_{R,\eta}(\log L)$, coupling it to all ones.
+
+For the self-dual class put $U(u)=f(0,E_u)$. Monotonicity gives $U(u)\le V(u)$ and self-duality gives $U(u)=1-V(-u)$. If both opposite retentions are one, both opposite birth tests are zero, giving the birth-only wedge case below. Otherwise exactly one retention is one in each generic sector. At a sector change there is exactly one tangent offset, by the stencil hypothesis. With the negative side blank, an updated one requires that specified tangent parent. Its backward ancestry is a single path, killed by rate-$\eta$ blanking with survival at most $e^{-\eta t}$, including revisits. A vertical normal confines activity to the prepared row and uses the same estimate there. Union over the polynomially many readable sites completes the coupling.
+\end{proof}
+Finite independent products of such tracks are covered by choosing a compatible erasing replacement word and taking a finite union. Interacting stages of one rule are not independent tracks merely because they have Boolean coordinates.
+
+\subsection{Strict blank witnesses and possible births}
+A \emph{blank witness} for a site is a finite set of nearby sites whose simultaneous blankness prevents a native birth there, for every internal value, passive state and native coin. Assume a finite collection of strict linearly balanced witnesses: their supporting linear forms have a positive weighted sum equal to zero and every required supporter lies at a strictly positive margin on its form's side. All native active writes are at their proposing site. Off the prepared row the entire nonpassive state is initially blank. Native retention or reopening of an existing nonblank may otherwise be arbitrary.
+
+First suppose every $a_j$ is nonzero, and write the forms as $a_j(x+\beta_j n)$. Balance gives a common weighted mean slope $m_*$ for positive and negative $a_j$. Define
+\[
+ F=x+\max_{a_j>0}\beta_j n,\quad
+ G=x+\min_{a_j<0}\beta_j n,\quad
+ D(A,B)=\{F\ge A,\ G\le B\}.
+\]
+Then $F\ge x+m_*n\ge G$. If $B-A\ge2K_*$, a strict witness margin $h_*>0$ ensures that each point of
+$D(A-h_*,B+h_*)$ has a complete witness inside $D(A,B)$. Near either face use its maximizing or minimizing form; the fixed stencil Lipschitz bound $K_*$ controls the other face, including bends.
+
+If vertical forms of both signs occur, a first birth off the prepared row would need support from both a strictly higher and a strictly lower layer. No such birth can start. Quiet all-register blanking clears the initial row. If only positive vertical forms occur, $n>0$ remains blank; work on $n\le0$. The positive and negative nonvertical groups have equal total absolute transverse coefficient, and their weighted mean slopes satisfy $\overline\beta_P<\overline\beta_N$. Choose $m_*$ between $\min_P\beta_j$ and $\max_N\beta_j$. On $n\le0$ this gives $F\ge x+m_*n\ge G$. The wedge argument applies there; witness points in $n>0$ are already blank. If only negative vertical forms occur, reverse $n$. With no nonvertical forms, positive balance forces the two-sign vertical case. The ordered-chain bound below excludes torus wrap in every case.
+
+In a candidate initial wedge only finitely many prepared seeds occur. During one unit silence the finitely many centers that could use them and blank every seed register. A first birth in the wedge would need an earlier nonblank inside through its witness, so exterior activity cannot bypass this event. Spaced tests use disjoint tapes and have probability at least $p(\eta)>0$. Their longest failed run is $O_\eta(\log L)$ with high probability.
+
+For an output-forcing witness, one native proposal clears each new site. For a birth-only witness, require native silence and a reset on every local register, then the old wedge prevents rebirth. This again has fixed positive unit probability. Take $O_\eta(\log L)$ time for each of $O_\eta(\log L)$ enlargements. The wedges cover the transverse circle and every reachable layer by $O_\eta((\log L)^2)$. Before this date wrap would need $c_RL$ ordered proposals; its price
+$L(D_Rt)^{c_RL}/\lfloor c_RL\rfloor!$ vanishes. Factorial moments permit repeated sites.
+
+A possible-birth family that is subcritical in the stable-direction sense of \cite{BSU} has such a finite positively balanced generic witness set: choose stable directions in every open semicircle and avoid the finitely many tangent normals. The family must range over every internal stage and allowed coin. Testing only a preferred stage is insufficient.
+
+With weak margins $h_*=0$ the base need not advance. Balanced nonparallel witnesses only isolate pockets, with area $O(d^2)$ when gap $d$ has an exponential tail. This bounds maximum transport depth by $O_\eta(\log L)$ and erases suitably bounded query sets. A free chart scan may find a surviving pocket. Whole-state erasure does not follow from the weak-margin statement.
+
+\subsection{Narrow paired disagreements}
+Assume that the lanes have disjoint physical registers and that a native transition in one lane neither reads nor writes another lane. Under the chosen constant-reset field each lane is thus a closed causal subsystem. In the common-tape coupling, suppose that at every integer date, until that lane coalesces, all its still-readable disagreements, including archives, occupy at most $w$ sites. Let $k_R$ bound the registers per disputed site and $a_R$ bound the native centers that can read or write it. Silence those centers and reset those registers during the next unit. Its conditional probability is at least
+\[
+ p_w=[e^{-a_R}(1-e^{-\eta})^{k_R}]^w .
+\]
+The positions may depend on the past; all tests use future increments. Equality of that entire lane is then preserved by common future tapes. Iteration and a union over lanes give
+\[
+ \operatorname{TV}\le m_{\rm lanes}e^{-p_w\lfloor t\rfloor}.
+\]
+For fixed $w$ this is a logarithmic deadline. At a positive linear read, $w=o(\log H)$ also suffices on comparable charts. Readable archives count toward $w$.
+
+The same lane-isolation hypothesis applies to intermittent tests. For interacting lanes a prospective reset must clear the entire remaining paired disagreement set; its total size, rather than a per-lane size, enters the exponent.
+
+If narrowness occurs only at stopping times, use disjoint future windows and add the probability that too few completed tests occur before the read. A window of length $u$ has success at least
+$[e^{-a_Ru}(1-e^{-\eta u})^{k_R}]^w$. This is an intermittent-test bound, not a general squared-logarithmic deadline.
+
+\paragraph{Why isolation is needed.}
+Take two lanes with one binary register each. At a rate-one proposal a register writes the OR of itself and its partner; independent rate-$\eta$ marks reset it to zero. Couple starts $00$ and $11$. The zero start is absorbing and $w=k_R=1$, $a_R=2$ satisfy the per-lane size and influence bounds, but a partner can restore a cleared register. From $11$, the occupied count has rates $2\to1$ at $2\eta$, $1\to2$ at $1$, and $1\to0$ at $\eta$. Writing $P_j(s)$ for its probabilities,
+\[
+ P_1'=2\eta P_2-(1+\eta)P_1,\qquad
+ P_1(s)\le\frac{2\eta}{1+\eta},\qquad
+ P_0(t)=\eta\int_0^t P_1(s)\,ds
+       \le\frac{2\eta^2t}{1+\eta}.
+\]
+At $\eta=1/100$, $t=1000$, total variation is therefore at least $81/101$. Without isolation the asserted upper bound would be $2\exp[-1000e^{-2}(1-e^{-1/100})]$. Exact series bounds give
+\[
+ e^2<\sum_{j=0}^{5}\frac{2^j}{j!}
+       +\frac{2^6}{6!}\frac1{1-2/7}
+       =\frac{1663}{225}<8,\qquad
+ e>\sum_{j=0}^{3}\frac1{j!}=\frac83.
+\]
+Also $e^{1/100}\ge101/100$, so $1-e^{-1/100}\ge1/101$. Thus the proposed price exceeds $1/808$, its upper bound is less than $2/e<3/4$, and $81/101-3/4=21/404>0$. This contradicts the per-lane estimate when interaction is allowed.
+
+\subsection{Product-invariant and additive dynamics}
+Suppose a finite-state native generator preserves a product law $\pi$ whose marginal atoms are all at least $a_*>0$. Choose the legal noise that independently resamples that law at rate $\eta$. Native evolution contracts relative entropy to $\pi$. Tensorization and convexity show that resampling drops it at rate at least $\eta D$, so
+\[
+ D(\mu_t\Vert\pi)\le e^{-\eta t}N\log(1/a_*).
+\]
+Triangle inequality and Pinsker for the two input laws yield
+\[
+ \operatorname{TV}(\mu_t^0,\mu_t^1)
+ \le\sqrt{2N\log(1/a_*)e^{-\eta t}}.
+\]
+This includes archives and feedback in the joint law. Product invariance is its essential hypothesis.
+
+Finally consider a graphical rule whose whole nonpassive action consists of ORs and constants, possibly after a fixed polarity change, with parent lists independent of the message and attacking marks. Trace native-only ancestry of a queried feature. If it reaches time zero, its union of physical-register intervals has register-time at least $t$. A set-to-one mark anywhere in that union forces the root to one. Avoiding every mark costs at most $e^{-\eta t}$, even after merging repeated ancestors or packed features. A union over $O(L^2)$ features gives full-state disagreement at most $C_RL^2e^{-\eta t}$. General majority, mixed AND/OR rules, and data-selected parent lists do not have this ancestry representation.
+
+These are separate sufficient erasure conditions. They do not characterize the complement or impose a polynomial lifetime ceiling on every finite-alphabet planar rule.
+
